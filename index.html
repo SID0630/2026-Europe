@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mom & I歐洲大旅行🧳 | 4/29–5/12</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#c9a84c;--gold-light:#f0d98f;--dark:#1a1a2e;--cream:#faf8f3;--text:#2c2c2c;--muted:#6b6b6b;--border:#e8e0d0;}
+*{box-sizing:border-box;}
+body{font-family:'Noto Sans TC',sans-serif;background:var(--cream);color:var(--text);margin:0;padding:0;}
+.serif{font-family:'Noto Serif TC',serif;}
+#navbar{position:sticky;top:0;z-index:100;background:var(--dark);border-bottom:2px solid var(--gold);}
+.nav-btn{color:#aaa;padding:14px 14px;font-size:12px;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;letter-spacing:0.04em;background:none;border-left:none;border-right:none;border-top:none;}
+.nav-btn:hover{color:var(--gold-light);}
+.nav-btn.active{color:var(--gold);border-bottom-color:var(--gold);}
+#hero{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);padding:60px 20px 50px;text-align:center;position:relative;overflow:hidden;}
+#hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23c9a84c' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");opacity:.5;}
+.country-badge{display:inline-block;background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.4);color:var(--gold-light);padding:4px 14px;border-radius:20px;font-size:13px;margin:0 4px 8px;}
+.hero-title{font-family:'Noto Serif TC',serif;font-size:clamp(28px,5vw,52px);font-weight:600;color:#fff;margin:16px 0 8px;}
+.hero-sub{color:var(--gold-light);font-size:15px;letter-spacing:.1em;}
+.hero-stats{display:flex;justify-content:center;gap:32px;margin-top:32px;flex-wrap:wrap;}
+.hero-stat{text-align:center;}
+.hero-stat .num{font-size:28px;font-weight:700;color:var(--gold);}
+.hero-stat .lbl{font-size:11px;color:#aaa;letter-spacing:.1em;margin-top:2px;}
+.section{display:none;padding:24px 16px 60px;max-width:980px;margin:0 auto;}
+.section.active{display:block;}
+.section-title{font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;color:var(--dark);margin-bottom:24px;padding-bottom:10px;border-bottom:2px solid var(--gold);}
+.city-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;}
+.city-tab{padding:8px 20px;border-radius:24px;border:1.5px solid var(--border);font-size:13px;cursor:pointer;transition:all .2s;background:white;font-weight:500;}
+.city-tab.active{background:var(--dark);color:var(--gold);border-color:var(--dark);}
+.city-tab:hover:not(.active){border-color:var(--gold);}
+.timeline{position:relative;padding-left:36px;}
+.timeline::before{content:'';position:absolute;left:12px;top:0;bottom:0;width:2px;background:var(--border);}
+.tl-item{position:relative;margin-bottom:20px;}
+.tl-dot{position:absolute;left:-30px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--gold);border:3px solid var(--cream);box-shadow:0 0 0 2px var(--gold);}
+.tl-dot.transport{background:#4a9eff;box-shadow:0 0 0 2px #4a9eff;}
+.tl-dot.food{background:#e87040;box-shadow:0 0 0 2px #e87040;}
+.tl-dot.sleep{background:#9b59b6;box-shadow:0 0 0 2px #9b59b6;}
+.tl-card{background:white;border:1px solid var(--border);border-radius:10px;padding:14px 16px;transition:box-shadow .2s;}
+.tl-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.08);}
+.tl-time{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.08em;margin-bottom:4px;}
+.tl-name{font-size:15px;font-weight:600;color:var(--dark);}
+.tl-desc{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.7;}
+.tl-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+.tag{font-size:11px;padding:2px 10px;border-radius:12px;font-weight:500;}
+.tag-gold{background:#fdf0d0;color:#8a6200;}
+.tag-blue{background:#deeeff;color:#1a5a9a;}
+.tag-orange{background:#ffeedd;color:#a04000;}
+.tag-green{background:#e8f5e9;color:#2e7d32;}
+.tag-purple{background:#f3e5f5;color:#6a1b9a;}
+.map-link{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:#1a73e8;text-decoration:none;margin-top:6px;}
+.map-link:hover{text-decoration:underline;}
+/* HISTORY */
+.history-toggle{background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:5px;margin-top:10px;font-size:12px;color:var(--gold);font-weight:700;padding:4px 0;}
+.history-toggle:hover{color:#8a6200;}
+.history-box{display:none;margin-top:8px;background:linear-gradient(135deg,#fffdf5,#fdf8ee);border:1px solid #f0d98f;border-left:3px solid var(--gold);border-radius:8px;padding:12px 14px;font-size:12.5px;color:#5a4a20;line-height:1.85;}
+.history-box.open{display:block;}
+.history-box strong{color:#3a2a00;}
+.history-box em{color:#7a5800;font-style:normal;font-weight:500;}
+/* INFO / CARDS */
+.info-card{background:white;border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:16px;}
+.info-card h3{font-size:15px;font-weight:700;color:var(--dark);margin:0 0 12px;}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;}
+.info-item{font-size:13px;color:var(--muted);}
+.info-item strong{color:var(--text);display:block;margin-bottom:2px;}
+.tip-box{background:#fffbf0;border:1px solid #f0d98f;border-radius:10px;padding:14px 16px;font-size:13px;color:#6b5000;margin-bottom:12px;line-height:1.7;}
+.tip-box strong{color:#4a3500;}
+/* FOOD */
+.food-filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;}
+.food-tag-btn{padding:6px 16px;border-radius:20px;font-size:12px;border:1.5px solid var(--border);cursor:pointer;transition:all .2s;background:white;}
+.food-tag-btn.active{background:var(--dark);color:var(--gold);border-color:var(--dark);}
+.food-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;}
+.food-card{background:white;border:1px solid var(--border);border-radius:12px;padding:16px;transition:box-shadow .2s;}
+.food-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.08);}
+.food-card.hidden{display:none;}
+.food-city-badge{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:10px;margin-bottom:8px;display:inline-block;}
+.badge-prague{background:#fff0e0;color:#a05000;}
+.badge-krakow{background:#e0f0ff;color:#004fa0;}
+.badge-budapest{background:#f0ffe0;color:#2a6000;}
+.badge-vienna{background:#f5e0ff;color:#5a0090;}
+.badge-ck{background:#fff0f5;color:#900040;}
+.food-name{font-size:15px;font-weight:600;color:var(--dark);margin-bottom:4px;}
+.food-type{font-size:12px;color:var(--muted);margin-bottom:8px;}
+.food-must{font-size:12px;color:#5a3500;background:#fff5e0;border-radius:6px;padding:6px 10px;margin-top:8px;line-height:1.6;}
+/* PACK */
+.pack-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;}
+.pack-card{background:white;border:1px solid var(--border);border-radius:12px;padding:16px;}
+.pack-card h3{font-size:14px;font-weight:700;color:var(--dark);margin:0 0 10px;}
+.pack-item{font-size:13px;color:var(--muted);padding:5px 0;border-bottom:1px solid #f0ede6;display:flex;align-items:center;gap:8px;}
+.pack-item:last-child{border-bottom:none;}
+.check{width:16px;height:16px;border-radius:3px;border:1.5px solid var(--border);cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.check.done{background:var(--gold);border-color:var(--gold);}
+.check.done::after{content:'✓';color:white;font-size:11px;font-weight:700;}
+.chart-wrap{background:white;border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:20px;}
+.overview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-bottom:28px;}
+.ov-card{background:var(--dark);color:white;border-radius:14px;padding:20px;position:relative;overflow:hidden;}
+.ov-card::after{content:attr(data-flag);position:absolute;right:-4px;bottom:-8px;font-size:56px;opacity:.15;pointer-events:none;}
+.ov-card .city-name{font-size:18px;font-weight:700;color:var(--gold);}
+.ov-card .city-dates{font-size:12px;color:#aaa;margin-top:4px;}
+.ov-card .city-nights{font-size:28px;font-weight:700;margin-top:8px;}
+.ov-card .city-nights-lbl{font-size:11px;color:#aaa;}
+.ov-highlight{font-size:11px;background:rgba(201,168,76,.2);color:var(--gold-light);padding:2px 8px;border-radius:10px;display:inline-block;margin:2px 2px 0 0;}
+.day-selector{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px;}
+.day-btn{padding:6px 14px;border-radius:8px;font-size:12px;border:1.5px solid var(--border);cursor:pointer;transition:all .2s;background:white;font-weight:500;text-align:center;}
+.day-btn.active{background:var(--gold);color:var(--dark);border-color:var(--gold);font-weight:700;}
+.day-btn:hover:not(.active){border-color:var(--gold);}
+/* TRANSPORT */
+.transport-item{background:white;border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin-bottom:12px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+.transport-icon{font-size:22px;width:36px;text-align:center;flex-shrink:0;}
+.transport-info{flex:1;min-width:150px;}
+.transport-info .route{font-size:14px;font-weight:700;color:var(--dark);}
+.transport-info .detail{font-size:12px;color:var(--muted);margin-top:2px;}
+.transport-price{font-size:16px;font-weight:700;color:var(--gold);white-space:nowrap;}
+.transport-status{font-size:11px;padding:3px 10px;border-radius:12px;font-weight:600;white-space:nowrap;}
+.status-booked{background:#e8f5e9;color:#2e7d32;}
+.status-plan{background:#fff3e0;color:#e65100;}
+/* NOTEPAD FAB */
+#notepad-fab{position:fixed;bottom:24px;right:24px;z-index:999;background:var(--gold);color:var(--dark);border:none;border-radius:50%;width:52px;height:52px;font-size:22px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25);transition:transform .2s;display:flex;align-items:center;justify-content:center;}
+#notepad-fab:hover{transform:scale(1.1);}
+#notepad-panel{position:fixed;bottom:88px;right:24px;z-index:998;width:320px;max-height:510px;background:white;border:1.5px solid var(--border);border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,.18);display:none;flex-direction:column;overflow:hidden;}
+#notepad-panel.open{display:flex;}
+#notepad-header{background:var(--dark);color:var(--gold);padding:12px 16px;font-size:14px;font-weight:700;display:flex;justify-content:space-between;align-items:center;}
+#notepad-tabs{display:flex;border-bottom:1px solid var(--border);background:#faf8f3;}
+.np-tab{flex:1;padding:8px 4px;font-size:11px;text-align:center;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;transition:all .2s;background:none;border-left:none;border-right:none;border-top:none;}
+.np-tab.active{color:var(--gold);border-bottom-color:var(--gold);font-weight:700;}
+#notepad-content{flex:1;overflow-y:auto;padding:12px;}
+.np-note-area{width:100%;min-height:150px;border:1px solid var(--border);border-radius:8px;padding:10px;font-size:13px;font-family:'Noto Sans TC',sans-serif;resize:vertical;color:var(--text);background:#fffdf8;outline:none;}
+.np-note-area:focus{border-color:var(--gold);}
+.np-save-btn{width:100%;margin-top:8px;padding:8px;background:var(--gold);border:none;border-radius:8px;font-size:13px;font-weight:700;color:var(--dark);cursor:pointer;}
+.np-saved-item{background:#fffbf0;border:1px solid #f0e0a0;border-radius:8px;padding:10px;margin-bottom:8px;font-size:12px;position:relative;}
+.np-saved-item .np-item-time{font-size:10px;color:#aaa;margin-bottom:4px;}
+.np-saved-item .np-item-text{color:var(--text);line-height:1.6;white-space:pre-wrap;}
+.np-del-btn{position:absolute;top:8px;right:8px;background:none;border:none;color:#ccc;cursor:pointer;font-size:14px;}
+.np-del-btn:hover{color:#e04040;}
+.np-empty{text-align:center;color:#bbb;font-size:13px;padding:24px 0;}
+.sched-ta{width:100%;border:1px solid var(--border);border-radius:6px;padding:6px;font-size:12px;font-family:'Noto Sans TC',sans-serif;resize:none;background:#faf8f3;color:var(--text);margin-top:4px;}
+.sched-ta:focus{outline:none;border-color:var(--gold);}
+/* CURRENCY */
+.currency-wrap{background:white;border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:20px;}
+.currency-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:16px;}
+.currency-card{background:linear-gradient(135deg,#1a1a2e,#16213e);border-radius:14px;padding:20px;color:white;}
+.currency-card .cc-flag{font-size:28px;margin-bottom:8px;}
+.currency-card .cc-name{font-size:12px;color:#aaa;margin-bottom:12px;}
+.currency-card .cc-row{display:flex;align-items:center;gap:8px;}
+.currency-card input[type=number]{flex:1;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:8px 12px;color:white;font-size:16px;font-weight:700;outline:none;width:100%;}
+.currency-card input[type=number]:focus{border-color:var(--gold);}
+.currency-card .cc-unit{font-size:13px;color:var(--gold-light);font-weight:600;white-space:nowrap;}
+.currency-card .cc-result{margin-top:12px;font-size:22px;font-weight:700;color:var(--gold);}
+.currency-card .cc-rate{font-size:11px;color:#666;margin-top:8px;border-top:1px solid rgba(255,255,255,.08);padding-top:8px;}
+.rate-note{font-size:12px;color:var(--muted);text-align:center;margin-top:12px;padding:8px;background:#fffbf0;border-radius:8px;border:1px solid #f0d98f;}
+/* EXPENSE TRACKER */
+.expense-wrap{background:white;border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:20px;}
+.expense-input-row{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;align-items:end;margin-bottom:16px;}
+.exp-input{padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-size:13px;font-family:'Noto Sans TC',sans-serif;color:var(--text);background:#faf8f3;outline:none;width:100%;}
+.exp-input:focus{border-color:var(--gold);}
+.exp-select{padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-size:13px;background:#faf8f3;color:var(--text);outline:none;cursor:pointer;width:100%;}
+.exp-add-btn{padding:9px 16px;background:var(--gold);border:none;border-radius:8px;font-size:13px;font-weight:700;color:var(--dark);cursor:pointer;white-space:nowrap;}
+.exp-add-btn:hover{background:#b8942a;}
+.expense-list{width:100%;border-collapse:collapse;font-size:13px;}
+.expense-list th{background:#f5f0e8;color:var(--dark);padding:8px 12px;text-align:left;font-weight:700;border-bottom:2px solid var(--border);}
+.expense-list td{padding:8px 12px;border-bottom:1px solid var(--border);color:var(--text);}
+.expense-list tr:last-child td{border-bottom:none;}
+.expense-list tr:hover td{background:#fffbf0;}
+.exp-del{background:none;border:none;color:#ccc;cursor:pointer;font-size:14px;padding:0;}
+.exp-del:hover{color:#e04040;}
+.exp-summary{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px;}
+.exp-sum-card{background:linear-gradient(135deg,#1a1a2e,#16213e);color:white;border-radius:12px;padding:14px;}
+.exp-sum-card .sc-label{font-size:11px;color:#aaa;margin-bottom:4px;}
+.exp-sum-card .sc-val{font-size:20px;font-weight:700;color:var(--gold);}
+.exp-cat-badge{font-size:10px;padding:2px 8px;border-radius:10px;font-weight:600;}
+.cat-food{background:#ffeedd;color:#a04000;}
+.cat-transport{background:#deeeff;color:#1a5a9a;}
+.cat-ticket{background:#f3e5f5;color:#6a1b9a;}
+.cat-shop{background:#e8f5e9;color:#2e7d32;}
+.cat-hotel{background:#fdf0d0;color:#8a6200;}
+.cat-other{background:#f5f5f5;color:#555;}
+/* AT A GLANCE STRIP */
+.aag-strip{background:linear-gradient(135deg,#1a1a2e,#16213e);border-radius:14px;padding:16px 18px;margin-bottom:22px;border:1px solid rgba(201,168,76,.3);}
+.aag-title{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--gold);text-transform:uppercase;margin-bottom:12px;}
+.aag-row{display:flex;flex-wrap:wrap;gap:6px 0;}
+.aag-step{display:flex;align-items:center;flex-shrink:0;}
+.aag-pill{background:rgba(255,255,255,.08);border:1px solid rgba(201,168,76,.25);border-radius:20px;padding:5px 12px;font-size:12px;color:#e8e0cc;display:flex;align-items:center;gap:5px;white-space:nowrap;}
+.aag-pill .aag-time{font-size:10px;color:var(--gold);font-weight:700;margin-right:2px;}
+.aag-pill.booked{border-color:#30a050;background:rgba(48,160,80,.15);}
+.aag-pill.food{border-color:#e87040;background:rgba(232,112,64,.12);}
+.aag-pill.transport{border-color:#4a9eff;background:rgba(74,158,255,.12);}
+.aag-arrow{color:rgba(201,168,76,.5);font-size:14px;margin:0 3px;}
+.aag-note{font-size:11px;color:#888;margin-top:8px;line-height:1.6;}
+/* CK SECTION */
+.ck-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-bottom:20px;}
+.ck-card{background:white;border:1px solid var(--border);border-radius:12px;padding:18px;transition:box-shadow .2s;}
+.ck-card:hover{box-shadow:0 4px 16px rgba(0,0,0,.08);}
+.ck-card-title{font-size:15px;font-weight:700;color:var(--dark);margin-bottom:6px;}
+.ck-card-sub{font-size:12px;color:var(--muted);margin-bottom:10px;}
+.ck-card-desc{font-size:13px;color:var(--text);line-height:1.7;}
+.ck-num{display:inline-block;background:var(--dark);color:var(--gold);width:22px;height:22px;border-radius:50%;font-size:11px;font-weight:700;text-align:center;line-height:22px;margin-right:4px;flex-shrink:0;}
+@media(max-width:640px){
+  .nav-btn{padding:12px 8px;font-size:10px;}
+  .hero-title{font-size:26px;}
+  #notepad-panel{width:calc(100vw - 32px);right:16px;}
+  .expense-input-row{grid-template-columns:1fr 1fr;gap:6px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NOTEPAD FAB -->
+<button id="notepad-fab" onclick="toggleNotepad()" title="旅行記事本">📝</button>
+<div id="notepad-panel">
+  <div id="notepad-header">
+    <span>✍️ 旅行記事本</span>
+    <button onclick="toggleNotepad()" style="background:none;border:none;color:#aaa;cursor:pointer;font-size:18px;">✕</button>
+  </div>
+  <div id="notepad-tabs">
+    <button class="np-tab active" onclick="switchNpTab('write',this)">📝 新增</button>
+    <button class="np-tab" onclick="switchNpTab('saved',this)">📋 已存</button>
+    <button class="np-tab" onclick="switchNpTab('sched',this)">🗓️ 行程</button>
+  </div>
+  <div id="notepad-content">
+    <div id="np-write">
+      <select id="np-city" style="width:100%;margin-bottom:8px;padding:7px 10px;border:1px solid var(--border);border-radius:8px;font-size:12px;background:#faf8f3;color:var(--text);outline:none;">
+        <option value="general">📌 一般記事</option>
+        <option value="prague">🇨🇿 布拉格</option>
+        <option value="ck">🏰 CK小鎮</option>
+        <option value="krakow">🇵🇱 克拉科夫</option>
+        <option value="budapest">🇭🇺 布達佩斯</option>
+        <option value="vienna">🇦🇹 維也納</option>
+      </select>
+      <textarea class="np-note-area" id="np-textarea" placeholder="輸入旅行備忘、心情、景點補充…&#10;例如：今天的豬腳真的太好吃了！"></textarea>
+      <button class="np-save-btn" onclick="saveNote()">💾 儲存記事</button>
+    </div>
+    <div id="np-saved" style="display:none;"><div id="np-saved-list"></div></div>
+    <div id="np-sched" style="display:none;">
+      <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">為每天添加備注或修改說明：</p>
+      <div id="sched-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div style="overflow-x:auto;display:flex;align-items:center;">
+    <div style="flex-shrink:0;padding:0 12px;">
+      <span class="serif" style="color:var(--gold);font-size:13px;font-weight:600;white-space:nowrap;">✈ 歐洲 2026</span>
+    </div>
+    <div style="display:flex;flex:1;overflow-x:auto;">
+      <button class="nav-btn active" onclick="showSection('overview')">行程總覽</button>
+      <button class="nav-btn" onclick="showSection('daily')">每日行程</button>
+      <button class="nav-btn" onclick="showSection('ck')">🏰 CK攻略</button>
+      <button class="nav-btn" onclick="showSection('food')">美食地圖</button>
+      <button class="nav-btn" onclick="showSection('currency')">💱 匯率</button>
+      <button class="nav-btn" onclick="showSection('expense')">💰 記帳</button>
+      <button class="nav-btn" onclick="showSection('transport')">交通住宿</button>
+      <button class="nav-btn" onclick="showSection('prep')">行前準備</button>
+      <button class="nav-btn" onclick="showSection('sos')" style="color:#ff7070;">🆘 緊急指南</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div><span class="country-badge">🇨🇿 捷克</span><span class="country-badge">🇵🇱 波蘭</span><span class="country-badge">🇭🇺 匈牙利</span><span class="country-badge">🇦🇹 奧地利</span></div>
+  <h1 class="hero-title">Mom & I歐洲大旅行🧳</h1>
+  <p class="hero-sub">2026 年 4 月 29 日 — 5 月 12 日</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="num">14</div><div class="lbl">天</div></div>
+    <div class="hero-stat"><div class="num">4</div><div class="lbl">國家</div></div>
+    <div class="hero-stat"><div class="num">2</div><div class="lbl">人同行</div></div>
+    <div class="hero-stat"><div class="num">50+</div><div class="lbl">個景點</div></div>
+  </div>
+</div>
+
+<!-- ====== OVERVIEW ====== -->
+<section id="sec-overview" class="section active">
+  <h2 class="section-title">行程總覽</h2>
+  <div class="overview-grid">
+    <div class="ov-card" data-flag="🇨🇿"><div class="city-name">布拉格 Prague</div><div class="city-dates">4/30 – 5/3</div><div class="city-nights">4 <span class="city-nights-lbl">晚</span></div><div style="margin-top:10px;"><span class="ov-highlight">舊城區</span><span class="ov-highlight">城堡區</span><span class="ov-highlight">CK小鎮</span></div></div>
+    <div class="ov-card" data-flag="🇵🇱"><div class="city-name">克拉科夫 Kraków</div><div class="city-dates">5/4 – 5/6</div><div class="city-nights">3 <span class="city-nights-lbl">晚</span></div><div style="margin-top:10px;"><span class="ov-highlight">鹽礦</span><span class="ov-highlight">奧斯威辛</span><span class="ov-highlight">猶太區</span></div></div>
+    <div class="ov-card" data-flag="🇭🇺"><div class="city-name">布達佩斯 Budapest</div><div class="city-dates">5/7 – 5/9</div><div class="city-nights">3 <span class="city-nights-lbl">晚</span></div><div style="margin-top:10px;"><span class="ov-highlight">溫泉浴場</span><span class="ov-highlight">城堡山</span><span class="ov-highlight">多瑙河遊船</span></div></div>
+    <div class="ov-card" data-flag="🇦🇹"><div class="city-name">維也納 Vienna</div><div class="city-dates">5/10 – 5/11</div><div class="city-nights">2 <span class="city-nights-lbl">晚→5/11 飛回</span></div><div style="margin-top:10px;"><span class="ov-highlight">美泉宮</span><span class="ov-highlight">🎭 歌劇之夜</span><span class="ov-highlight">早餐Buffet</span></div></div>
+  </div>
+  <div class="chart-wrap"><canvas id="budgetChart" height="120"></canvas></div>
+  <div class="tip-box"><strong>✅ 已訂票</strong>：RegioJet 布拉格→克拉科夫・Flixbus 克拉科夫→布達佩斯・RegioJet 布達佩斯→維也納・鹽礦 16:15・奧斯威辛・多瑙河遊船 21:20・岩石醫院 12:00<br>⚠️ <strong>待確認</strong>：Trattoria Pomo D'Oro 18:30 訂位（5/7）・<strong>維也納歌劇院 5/10 晚場票務</strong>（請至 wiener-staatsoper.at 確認節目並訂票）</div>
+  <div class="tip-box" style="background:linear-gradient(135deg,#1a1a2e,#16213e);color:white;border-color:#c9a84c;">
+    <strong style="color:var(--gold-light);">✈️ 航班更新</strong><br>
+    <span style="color:#ddd;">出發：<strong style="color:var(--gold-light);">5/11（一）15:35</strong> 維也納 VIE 起飛<br>
+    抵達：<strong style="color:var(--gold-light);">5/12（二）16:10</strong> 台北桃園 TPE<br>
+    🏨 維也納住宿改為 <strong style="color:#f0d98f;">Leonardo Hotel Vienna Hbf</strong>（4,148 TWD 含早餐 Buffet，就在中央車站旁）</span>
+  </div>
+</section>
+
+<!-- ====== DAILY ====== -->
+<section id="sec-daily" class="section">
+  <h2 class="section-title">每日行程</h2>
+  <div class="city-tabs">
+    <button class="city-tab active" onclick="showCity('prague')">🇨🇿 布拉格</button>
+    <button class="city-tab" onclick="showCity('krakow')">🇵🇱 克拉科夫</button>
+    <button class="city-tab" onclick="showCity('budapest')">🇭🇺 布達佩斯</button>
+    <button class="city-tab" onclick="showCity('vienna')">🇦🇹 維也納</button>
+  </div>
+
+  <!-- PRAGUE -->
+  <div id="city-prague">
+    <div class="day-selector" id="pragueDays">
+      <button class="day-btn active" onclick="showDay('prague','d430')">4/30 抵達</button>
+      <button class="day-btn" onclick="showDay('prague','d51')">5/1 CK小鎮</button>
+      <button class="day-btn" onclick="showDay('prague','d52')">5/2 舊城區</button>
+      <button class="day-btn" onclick="showDay('prague','d53')">5/3 城堡區</button>
+    </div>
+    <div id="prague-d430" class="timeline">
+      <div class="aag-strip">
+        <div class="aag-title">⚡ 今日一眼速覽</div>
+        <div class="aag-row">
+          <div class="aag-step"><div class="aag-pill transport"><span class="aag-time">13:00</span>✈️ 抵達機場</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill transport"><span class="aag-time">13:30</span>🚌 電車59號＋地鐵A線→IP Pavlova</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill"><span class="aag-time">15:00</span>🏠 Airbnb 放行李・換匯</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill food"><span class="aag-time">18:00</span>🍽️ Lola 晚餐</div></div>
+        </div>
+        <div class="aag-note">🔑 換匯：Capital Exchange（慕夏旁）或 Exchange（天文鐘旁），最低換50歐。PID買票記得多買行李票2件（46+23 CZK）。出口：第一航廈E/C，第二航廈A。</div>
+      </div>
+      <div class="tl-item"><div class="tl-dot transport"></div><div class="tl-card">
+        <div class="tl-time">13:00</div><div class="tl-name">抵達布拉格 Václav Havel 機場</div>
+        <div class="tl-desc">PID 買票時記得多買行李票 2 件（46+23 CZK）。搭無軌電車 59 號（119 CZK）→ 地鐵 A 線（綠線），往 Nádraží Veleslavín 轉車，目標 IP Pavlova 站。</div>
+        <div class="tl-tags"><span class="tag tag-blue">第一航廈 E/C 出口</span><span class="tag tag-blue">第二航廈 A 出口</span></div>
+        <button class="history-toggle" onclick="toggleHistory(this)">📖 歷史故事 ▾</button>
+        <div class="history-box"><strong>瓦茨拉夫·哈維爾（Václav Havel, 1936–2011）</strong>是捷克最具代表性的人物之一。他本是荒誕派劇作家，卻因文字觸怒共黨政權，多次入獄，累計坐牢近5年。1989年「天鵝絨革命」期間，他成為抗議運動的精神領袖，在短短數週內從政治犯搖身一變成為國家元首。他上任後說的第一句話是：<em>「我以為我來這裡只是幾週，結果成了幾年。」</em>哈維爾在位期間拒絕住進奢華的官邸，堅持過平民生活，被譽為「道德政治家」的典範。</div>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot sleep"></div><div class="tl-card">
+        <div class="tl-time">15:00</div><div class="tl-name">抵達 Airbnb（8,564 TWD）放行李</div>
+        <div class="tl-desc">整理後出門換匯：<strong>Capital Exchange（慕夏博物館旁）</strong>或 <strong>Exchange（天文鐘旁）</strong>，最低換 50 歐，避免機場換匯（匯率極差）。</div>
+        <div class="tl-tags"><span class="tag tag-gold">換匯重點</span></div>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot food"></div><div class="tl-card">
+        <div class="tl-time">18:00</div><div class="tl-name">🍽️ 晚餐 Lola Restaurant</div>
+        <div class="tl-desc">步行即可。周邊散步感受布拉格氛圍，抵達當晚輕鬆用餐即可，明天才開始正式行程。</div>
+        <a class="map-link" href="https://maps.google.com/?q=Lola+Restaurant+Prague" target="_blank">📍 Google Maps</a>
+      </div></div>
+    </div>
+
+    <div id="prague-d51" class="timeline" style="display:none;">
+      <div class="aag-strip">
+        <div class="aag-title">⚡ 今日一眼速覽</div>
+        <div class="aag-row">
+          <div class="aag-step"><div class="aag-pill transport"><span class="aag-time">早上</span>🚗 Bolt→Na Knížecí 15分鐘</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill transport"><span class="aag-time">09:00</span>🚌 巴士→CK小鎮（2.5小時）</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill"><span class="aag-time">09:00</span>🏰 CK城堡・河灣</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill food booked"><span class="aag-time">13:30</span>🍽️ Papa Living（已訂）</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill transport"><span class="aag-time">19:00</span>🚌 巴士返回→21:45 抵布拉格</div></div>
+        </div>
+        <div class="aag-note">🎒 只帶小背包！大行李放Airbnb。下車站選 Český Krumlov（Špičák）最近景點。</div>
+      </div>
+      <div class="tl-item"><div class="tl-dot transport"></div><div class="tl-card">
+        <div class="tl-time">早上</div><div class="tl-name">搭 Bolt → Na Knížecí 巴士站（15分鐘）</div>
+        <div class="tl-desc">➡️ 詳細 CK 小鎮攻略請見導覽列「🏰 CK攻略」專頁！下車站選 <strong>Český Krumlov（Špičák）</strong>，這是離景點最近的站。<strong>背小包包即可，不要帶大行李！</strong></div>
+        <div class="tl-tags"><span class="tag tag-blue">Bolt 叫車</span><span class="tag tag-gold">詳見 CK 攻略頁</span></div>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-card">
+        <div class="tl-time">09:00–13:00</div><div class="tl-name">🏰 Český Krumlov 克魯姆洛夫小鎮</div>
+        <div class="tl-desc">世界文化遺產小鎮。城堡塔 → 熊坑 → 巴洛克劇院 → 城堡花園。小鎮不大，步行漫遊即可。</div>
+        <div class="tl-tags"><span class="tag tag-gold">世界遺產</span></div>
+        <a class="map-link" href="https://maps.google.com/?q=Český+Krumlov+Castle" target="_blank">📍 Google Maps</a>
+        <button class="history-toggle" onclick="toggleHistory(this)">📖 歷史故事 ▾</button>
+        <div class="history-box"><strong>Český Krumlov</strong> 小鎮首見於 1274 年史料，最輝煌時期由<strong>羅森堡家族（Rosenbergs）</strong>統治（1302–1611年）。他們不只將城堡擴建成文藝復興式宮殿群，更把小鎮打造成南波希米亞的文化中心。城堡內著名的<strong>熊坑（Medvědí příkop）</strong>來自羅森堡家族紋章上的熊，傳說他們真的在護城河裡養熊，震懾訪客。1992 年 UNESCO 認定時，小鎮裡有 300 座中世紀古建築完整保存，被稱為「時間凍結的小鎮」。伏爾塔瓦河環繞小鎮三面，從塔頂俯瞰那個 S 形河灣，是人生必看的風景之一。</div>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot food"></div><div class="tl-card">
+        <div class="tl-time">13:30</div><div class="tl-name">🍽️ Papa Living Restaurant（已訂位）</div>
+        <div class="tl-desc">捷克傳統料理，記得給小費約 10%。</div>
+        <div class="tl-tags"><span class="tag tag-green">已訂位</span></div>
+        <a class="map-link" href="https://maps.google.com/?q=Papa+Living+Restaurant+Cesky+Krumlov" target="_blank">📍 Google Maps</a>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot transport"></div><div class="tl-card">
+        <div class="tl-time">19:00–21:45</div><div class="tl-name">巴士返回布拉格</div>
+        <div class="tl-desc">搭 19:00 班次，抵達布拉格 Na Knížecí 約 21:45</div>
+        <div class="tl-tags"><span class="tag tag-blue">約 2.5 小時車程</span></div>
+      </div></div>
+    </div>
+
+    <div id="prague-d52" class="timeline" style="display:none;">
+      <div class="aag-strip">
+        <div class="aag-title">⚡ 今日一眼速覽 — 舊城區全日</div>
+        <div class="aag-row">
+          <div class="aag-step"><div class="aag-pill"><span class="aag-time">09:00</span>🏛️ 火藥塔・市民會館</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill"><span class="aag-time">10:00</span>🕐 舊城廣場・天文鐘（買票進鐘樓）</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill food"><span class="aag-time">12:00</span>🛒 哈維爾市集午餐</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill"><span class="aag-time">13:00</span>🔞 性器博物館（可選）</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill"><span class="aag-time">14:00</span>🌉 查理大橋・遊船</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill"><span class="aag-time">16:30</span>🛍️ Manufaktura</div></div>
+        </div>
+        <div class="aag-note">🚶 全程步行為主，景點密集。天文鐘整點表演人多，提早到佔位。查理大橋早上或傍晚人少最美。</div>
+      </div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-card">
+        <div class="tl-time">09:00</div><div class="tl-name">🏛️ 火藥塔 → 市民會館</div>
+        <div class="tl-desc">哥德式火藥塔是舊城入口地標；旁邊市民會館是新藝術建築代表，內有慕夏壁畫。</div>
+        <a class="map-link" href="https://maps.google.com/?q=Powder+Tower+Prague" target="_blank">📍 火藥塔</a>
+        <button class="history-toggle" onclick="toggleHistory(this)">📖 歷史故事 ▾</button>
+        <div class="history-box"><strong>火藥塔（Prašná brána）</strong>1475年建造，是布拉格13座城門之一，18世紀用來儲存火藥因此得名。它是「皇家之路」起點——歷代波希米亞國王加冕時的遊行從此出發，穿越舊城廣場一路到布拉格城堡。1918年捷克斯洛伐克宣布獨立的慶典遊行同樣經過此地。塔旁的<strong>市民會館（Obecní dům）</strong>1912年落成，是新藝術（Art Nouveau）建築頂峰之作，設計融合了波希米亞民族象徵與巴黎裝飾風格；<em>獨立宣言</em>即在此館的「斯美塔納廳」簽署，是捷克建國的聖地。阿爾豐斯·慕夏設計的「主長廳」壁畫充滿斯拉夫神話意象，是進館必看重點。</div>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-card">
+        <div class="tl-time">10:00</div><div class="tl-name">🏙️ 舊城廣場 — 天文鐘 · 提恩教堂</div>
+        <div class="tl-desc">泰恩教堂、天文鐘正點表演（整點排隊！買票進鐘樓更震撼）、Botanicus 採購保養品。</div>
+        <div class="tl-tags"><span class="tag tag-gold">停留 1.5 小時</span><span class="tag tag-blue">整點表演別錯過</span></div>
+        <a class="map-link" href="https://maps.google.com/?q=Old+Town+Square+Prague" target="_blank">📍 舊城廣場</a>
+        <button class="history-toggle" onclick="toggleHistory(this)">📖 歷史故事 ▾</button>
+        <div class="history-box"><strong>布拉格天文鐘（Orloj）</strong>建於 1410 年，是世界仍在運作的第三古老天文鐘，由大學教授 Jan Šindel 設計數學、工匠 Mikuláš z Kadaně 製作。鐘面分三層：最上層是天文盤（顯示太陽、月亮位置與黃道十二宮）；中層是每小時的骷髏報時機關，12 使徒依序現身；下層是萬年曆盤。有一個殘忍的傳說：工程完成後，市政府怕工匠替別的城市製造更好的鐘，趁夜將他弄瞎。工匠臨死前摸索進入機芯，讓鐘停了 100 年作為報復。<strong>提恩教堂</strong>雙塔不對稱設計是刻意的，象徵陰陽；天文學家第谷·布拉赫葬於此。旁邊的<strong>Botanicus</strong>是捷克天然草本品牌，用中世紀藥草配方做成保養品，買回去送禮超合適。</div>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot food"></div><div class="tl-card">
+        <div class="tl-time">12:00</div><div class="tl-name">🛒 哈維爾市集 + 午餐</div>
+        <div class="tl-desc">布拉格最古老戶外市集，嘗試 Trdelník（煙囪卷）當點心。附近找捷克傳統料理午餐。</div>
+        <a class="map-link" href="https://maps.google.com/?q=Havelské+Tržiště+Prague" target="_blank">📍 哈維爾市集</a>
+        <button class="history-toggle" onclick="toggleHistory(this)">📖 歷史故事 ▾</button>
+        <div class="history-box"><strong>哈維爾市集（Havelské Tržiště）</strong>建立於 1232 年，是布拉格最古老的露天市集，位置 800 年來從未改變。中世紀時這條街（Havelská）是外來商人聚集地，當時的規定要求來自不同城市的商人都必須到這條街展售，才能確保舊城商業稅收。卡夫卡的父親就是此區的布商，卡夫卡童年在舊城廣場附近成長，他的小說裡那種「迷宮般的小巷、無法逃離的體制」正是布拉格舊城給他的感受。<em>小知識：</em>Trdelník 雖然在布拉格無所不在，但其實它是來自匈牙利特蘭西瓦尼亞的傳統點心，並非捷克本地食物——不過沿著鵝卵石街道邊走邊吃仍是一種浪漫。</div>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-card">
+        <div class="tl-time">13:00（可選）</div><div class="tl-name">🔞 布拉格性器博物館 Sex Machines Museum</div>
+        <div class="tl-desc">天文鐘步行約 5 分鐘，舊城區著名的奇特景點，展示各時代的情趣器具與藝術品，非常獵奇有趣。門票約 250 CZK，若有興趣可以進去見識一下！</div>
+        <div class="tl-tags"><span class="tag tag-purple">可選景點</span><span class="tag tag-gold">約 45 分鐘</span></div>
+        <a class="map-link" href="https://maps.google.com/?q=Sex+Machines+Museum+Prague" target="_blank">📍 Sex Machines Museum</a>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-card">
+        <div class="tl-time">14:00</div><div class="tl-name">🌉 查理大橋 → Vltava 河遊船</div>
+        <div class="tl-desc">30 座聖人雕像各有故事。遊船約 1 小時從水面欣賞布拉格天際線，非常值得！</div>
+        <div class="tl-tags"><span class="tag tag-blue">可選遊船</span></div>
+        <a class="map-link" href="https://maps.google.com/?q=Charles+Bridge+Prague" target="_blank">📍 查理大橋</a>
+        <button class="history-toggle" onclick="toggleHistory(this)">📖 歷史故事 ▾</button>
+        <div class="history-box"><strong>查理大橋（Karlův most）</strong>由神聖羅馬帝國皇帝查理四世於 1357 年 7 月 9 日凌晨 5:31 動工，這個時刻由占星師精心選定——數字排列是 <em>1357-9-7-5-3-1</em>，是完美的奇數回文，象徵不可摧毀的力量。橋長 516 公尺，寬 10 公尺，用了大量砂岩和雞蛋（傳說用雞蛋加入砂漿增加硬度）。橋上 30 座雕像大多為 17–18 世紀巴洛克原件。其中最著名的<strong>聖約翰·內波穆克</strong>雕像：他是王后的告解神父，因拒絕向瓦茨拉夫四世國王透露王后的告解秘密，1393 年被從此橋投入河中溺死。摸他腳下浮雕據說能帶來好運與重返布拉格的緣分。</div>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-card">
+        <div class="tl-time">16:30</div><div class="tl-name">🛍️ Manufaktura 採購</div>
+        <div class="tl-desc">捷克傳統手工藝品，保養品、木製品都是伴手禮首選，品質好、設計有質感。</div>
+        <a class="map-link" href="https://maps.google.com/?q=Manufaktura+Prague+Old+Town" target="_blank">📍 Manufaktura</a>
+      </div></div>
+    </div>
+
+    <div id="prague-d53" class="timeline" style="display:none;">
+      <div class="aag-strip">
+        <div class="aag-title">⚡ 今日一眼速覽 — 城堡區・小城區・夜車</div>
+        <div class="aag-row">
+          <div class="aag-step"><div class="aag-pill"><span class="aag-time">09:00</span>🏰 布拉格城堡（早去人少）</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill food booked"><span class="aag-time">12:00</span>🍽️ Kuchyn 午餐（馬鈴薯泥！）</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill"><span class="aag-time">14:30</span>🎵 藍儂牆・康帕島</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill"><span class="aag-time">17:00</span>🌅 軍團橋夜景</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill"><span class="aag-time">18:00</span>💃 跳舞的房子・慕夏博物館</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill transport booked"><span class="aag-time">21:48</span>🚌 RegioJet夜車→克拉科夫</div></div>
+        </div>
+        <div class="aag-note">🚌 21:15前到 Masarykovo nádraží 站。抵達克拉科夫 03:47。晚餐建議在出發前提前吃。</div>
+      </div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-card">
+        <div class="tl-time">09:00</div><div class="tl-name">🏰 布拉格城堡（買聯票，早去人少）</div>
+        <div class="tl-desc">聖維特大教堂 + 舊王宮 + 黃金小巷。建議買完整聯票，導遊 App 「Rick Steves」免費語音導覽也不錯。</div>
+        <a class="map-link" href="https://maps.google.com/?q=Prague+Castle" target="_blank">📍 布拉格城堡</a>
+        <button class="history-toggle" onclick="toggleHistory(this)">📖 歷史故事 ▾</button>
+        <div class="history-box"><strong>布拉格城堡（Pražský hrad）</strong>建於 870 年，佔地 7 萬平方公尺，金氏紀錄認定全球最大古堡建築群，一千年來始終是波希米亞政治心臟。<strong>聖維特大教堂（St. Vitus Cathedral）</strong>始建於 1344 年，整整花了 585 年（1929 年）才完工！教堂有慕夏設計的彩繪玻璃窗，地下室供奉歷代波希米亞國王遺骸，館藏中世紀聖骨盒和波希米亞王冠。<strong>黃金小巷（Zlatá ulička）</strong>這排迷你彩色小屋原為 16 世紀城堡守衛的住所（有一說是煉金術士）。卡夫卡 1916–17 年在 22 號住過冬天，每晚在此寫作，白天才回市區上班——此地靈感催生了他的短篇集《鄉村醫生》。城堡制高點的玩具博物館（Toy Museum）值得帶媽媽去看看，有各時代的芭比娃娃和木偶收藏。</div>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot food"></div><div class="tl-card">
+        <div class="tl-time">12:00</div><div class="tl-name">🍽️ Kuchyn（強烈推薦！馬鈴薯泥必點）</div>
+        <div class="tl-desc">城堡旁邊，去過三次都好吃！特別是馬鈴薯泥念念不忘。Lokal 也是附近的好選擇（捷克生啤配豬腳）。</div>
+        <a class="map-link" href="https://maps.google.com/?q=Kuchyn+Prague+Castle" target="_blank">📍 Kuchyn</a>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-card">
+        <div class="tl-time">14:30</div><div class="tl-name">🎵 約翰藍儂牆 → 康帕島 → 軍團橋夜景</div>
+        <div class="tl-desc">塗鴉牆 → 康帕島河邊漫步 → 軍團橋同時拍到城堡和查理大橋的最佳攝影點</div>
+        <a class="map-link" href="https://maps.google.com/?q=John+Lennon+Wall+Prague" target="_blank">📍 約翰藍儂牆</a>
+        <button class="history-toggle" onclick="toggleHistory(this)">📖 歷史故事 ▾</button>
+        <div class="history-box"><strong>約翰藍儂牆</strong>的故事始於 1980 年 12 月 8 日——藍儂遇刺後，布拉格年輕人當夜就在此牆寫下歌詞和反共抗議文字。當時每週警察都會塗白，隔天立刻又被塗滿。1989 年更爆發「藍儂和平黨」事件：一批年輕人在牆前宣讀「藍儂宣言」，被警察以「顛覆國家罪」逮捕，成為天鵝絨革命前夕的輿論導火線之一。這面牆位於馬爾他騎士團領地上（他們對梵蒂岡直屬，不受捷克法律管轄），因此共黨政府無法強制徹底清除。如今已成全球自由精神朝聖地，牆面每天都在更新，你也可以帶個油漆筆留下你的名字。</div>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-card">
+        <div class="tl-time">18:00</div><div class="tl-name">💃 跳舞的房子 → 慕夏博物館</div>
+        <div class="tl-desc">Frank Gehry 解構主義建築。附近換匯（Exchange 天文鐘旁），然後慕夏博物館收藏新藝術海報原作。</div>
+        <a class="map-link" href="https://maps.google.com/?q=Dancing+House+Prague" target="_blank">📍 跳舞的房子</a>
+        <button class="history-toggle" onclick="toggleHistory(this)">📖 歷史故事 ▾</button>
+        <div class="history-box"><strong>阿爾豐斯·慕夏（1860–1939）</strong>是全球新藝術運動最具代表性的畫家，卻是捷克自己的英雄。他在巴黎因一張偶然接手的女演員海報一夜成名，此後接到數不清的商業訂單，卻始終把靈魂放在捷克民族上。晚年他回到布拉格，拒絕所有商業邀請，耗費 18 年心血完成 20 幅巨型《斯拉夫史詩》，最大一幅高 6 公尺、寬 8 公尺，描繪斯拉夫民族從遠古到現代的精神史詩。1939 年納粹進佔布拉格的第一週，年已 78 歲的慕夏就被蓋世太保逮捕審訊，獲釋後數個月後因肺炎辭世，許多人認為是審訊帶來的打擊加速了他的死亡。<strong>跳舞的房子</strong>1996 年落成，最初布拉格市民極度反對，批評它「破壞城市輪廓」，如今卻是最受歡迎的打卡點之一，完美象徵後共產時代捷克的活潑與解放。</div>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot transport"></div><div class="tl-card">
+        <div class="tl-time">21:48</div><div class="tl-name">🚌 RegioJet 夜車 → 克拉科夫（已訂）</div>
+        <div class="tl-desc">Masarykovo nádraží 出發，113.4 歐兩人，抵達 03:47。建議 21:15 到站。</div>
+        <div class="tl-tags"><span class="tag tag-green">已訂</span></div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- KRAKOW -->
+  <div id="city-krakow" style="display:none;">
+    <div class="day-selector" id="krakowDays">
+      <button class="day-btn active" onclick="showDay('krakow','d54')">5/4 老城區</button>
+      <button class="day-btn" onclick="showDay('krakow','d55')">5/5 集中營</button>
+      <button class="day-btn" onclick="showDay('krakow','d56')">5/6 猶太區</button>
+    </div>
+    <div id="krakow-d54" class="timeline">
+      <div class="aag-strip">
+        <div class="aag-title">⚡ 今日一眼速覽 — 老城區 + 鹽礦</div>
+        <div class="aag-row">
+          <div class="aag-step"><div class="aag-pill sleep"><span class="aag-time">03:47</span>🌙 夜車抵達・補眠</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill"><span class="aag-time">10:00</span>🏰 Barbakan→聖弗洛里安城門</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill"><span class="aag-time">11:00</span>🏛️ 主廣場・天文鐘號角・市政廳塔</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill food"><span class="aag-time">13:00</span>🍽️ 廣場周邊午餐</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill transport booked"><span class="aag-time">14:30</span>🚌 304公車→鹽礦（35分鐘）</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill booked"><span class="aag-time">16:15</span>⛏️ 鹽礦入場（已訂）</div></div>
+        </div>
+        <div class="aag-note">🎟️ 鹽礦票已訂 2762 TWD，入口 Regio Shaft，Zone II 票。搭 304 公車約 35 分鐘，建議 14:30 出發留緩衝。整點聽號角別錯過！</div>
+      </div>
+      <div class="tl-item"><div class="tl-dot sleep"></div><div class="tl-card">
+        <div class="tl-time">03:47</div><div class="tl-name">夜車抵達，前往 Househost Apartment</div>
+        <div class="tl-desc">先放行李補眠，早上 8–9 點再出發。</div>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-card">
+        <div class="tl-time">10:00</div><div class="tl-name">🏰 Barbakan 堡壘 → 聖弗洛里安城門（皇家之路起點）</div>
+        <div class="tl-desc">中世紀武器展覽。沿皇家之路往南走，一直到主廣場，最遠到瓦維爾城堡。</div>
+        <a class="map-link" href="https://maps.google.com/?q=Barbican+Krakow" target="_blank">📍 Barbakan</a>
+        <button class="history-toggle" onclick="toggleHistory(this)">📖 歷史故事 ▾</button>
+        <div class="history-box"><strong>克拉科夫 Barbakan</strong>建於 1498–1499 年，當時的背景是鄂圖曼土耳其帝國在巴爾幹半島節節勝利，波蘭急需加強防禦。這座半圓形堡壘直徑達 24.4 公尺，牆厚 3 公尺，外圍設有 130 個射孔，是歐洲保存最完整的中世紀防禦堡壘之一。<strong>皇家之路（Droga Królewska）</strong>從聖弗洛里安城門延伸到瓦維爾城堡，全長約 1.3 公里，沿途每一棟建築都有至少 500 年歷史。克拉科夫曾是波蘭第一首都長達 600 年（西元 1000–1596 年），後因瓦迪斯瓦夫三世在此被暗殺的陰影，西吉斯蒙德三世將首都遷往華沙，從此克拉科夫靜靜守著這段輝煌歷史直到今日。二戰時克拉科夫是唯一未被炸毀的波蘭主要城市（納粹決定把它當作波蘭總督府行政中心），因此古城保存完整，1978年成為首批 UNESCO 世界遺產之一。</div>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-card">
+        <div class="tl-time">11:00</div><div class="tl-name">🏛️ 老城區主廣場 Rynek Główny — 號角傳說！</div>
+        <div class="tl-desc">紡織會館 → 聖瑪麗教堂（整點號角！從<strong>南側售票口入口</strong>進入，正門不能入）→ <strong>市政廳塔（Town Hall Tower）</strong>：爬頂看全景，地下曾是刑場監獄，門口前方有一個<strong>人頭雕塑（Eros Bendato，綑縛愛神）</strong>，很有個性！</div>
+        <div class="tl-tags"><span class="tag tag-gold">整點號角勿錯過</span></div>
+        <a class="map-link" href="https://maps.google.com/?q=Main+Market+Square+Krakow" target="_blank">📍 主廣場</a>
+        <button class="history-toggle" onclick="toggleHistory(this)">📖 歷史故事 ▾</button>
+        <div class="history-box"><strong>聖瑪麗教堂的號角傳說（Hejnał mariacki）</strong>：1241 年蒙古大軍（拔都汗率領的欽察汗國西征軍）兵臨克拉科夫城下，一名號手在塔頂發現敵軍，立即吹響號角警示市民，卻被蒙古箭矢射中喉嚨，號音戛然而止。市民及時逃散，蒙古軍雖然燒毀城市卻未能屠殺居民。此後每小時整點，號手都會在四個方向各吹一次這段以相同位置中斷的旋律，以紀念那位無名英雄。這個傳統持續了 700 年以上。1939 年德軍入侵後一度中斷，但波蘭廣播電台至今每天正午仍會全國直播這段旋律，是波蘭最具代表性的聲音之一。<em>注意：教堂正門是收費參觀，從南側售票入口進入可看到精美的木雕祭壇。</em></div>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot transport"></div><div class="tl-card">
+        <div class="tl-time">14:30</div><div class="tl-name">搭 304 公車 / 火車 / Uber → Wieliczka 鹽礦（已訂）</div>
+        <div class="tl-desc">已訂 16:15 入場（2762 TWD），Regio Shaft 入口，礦工路線。Zone II 票，約 35 分鐘車程。</div>
+        <div class="tl-tags"><span class="tag tag-green">已訂 16:15</span><span class="tag tag-gold">世界遺產</span></div>
+        <a class="map-link" href="https://maps.google.com/?q=Wieliczka+Salt+Mine" target="_blank">📍 鹽礦</a>
+        <button class="history-toggle" onclick="toggleHistory(this)">📖 歷史故事 ▾</button>
+        <div class="history-box"><strong>維利奇卡鹽礦（Wieliczka Salt Mine）</strong>從 13 世紀開採至 2007 年，整整 700 年不間斷，一度提供波蘭王室 30% 的財政收入！鹽礦共 9 層，最深 327 公尺，全長 300 公里，每年吸引超過 150 萬遊客。礦工們用業餘時間鑿出了令人嘆為觀止的藝術：不只有雕像，還有整座教堂——<strong>聖金嘉教堂（Kaplica Św. Kingi）</strong>高 12 公尺，長 54 公尺，所有細節（祭壇、浮雕、吊燈）全部用岩鹽雕刻。吊燈的燭台是鹽結晶，在燭光下閃閃發光。聖金嘉（St. Kinga）是匈牙利公主、波蘭王后，傳說她將匈牙利的鹽礦戒指丟入礦井，帶去波蘭的新家，鹽礦因此出現。1978 年，這座礦成為首批 UNESCO 世界遺產之一。礦內獨特的微氣候（12°C、恆定濕度）對氣喘有療效，至今仍有地下療養設施接待患者。</div>
+      </div></div>
+    </div>
+
+    <div id="krakow-d55" class="timeline" style="display:none;">
+      <div class="aag-strip">
+        <div class="aag-title">⚡ 今日一眼速覽 — 奧斯威辛 + 瓦維爾城堡</div>
+        <div class="aag-row">
+          <div class="aag-step"><div class="aag-pill transport booked"><span class="aag-time">08:00</span>🚌 PKP火車→奧斯威辛（1.5小時）</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill booked"><span class="aag-time">09:30</span>🕍 奧斯威辛+比克瑙（4小時）</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill transport"><span class="aag-time">14:00</span>🚌 返回克拉科夫（1.5小時）</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill"><span class="aag-time">16:30</span>🐉 瓦維爾城堡+噴火龍（體力允許）</div></div>
+        </div>
+        <div class="aag-note">⚠️ 帶護照。出發前吃飽，集中營裡可能難以進食。回來後建議在廣場咖啡廳坐一坐，給自己時間沉澱。</div>
+      </div>
+      <div class="tl-item"><div class="tl-dot transport"></div><div class="tl-card">
+        <div class="tl-time">08:00</div><div class="tl-name">出發奧斯威辛集中營（已訂）</div>
+        <div class="tl-desc">帶護照。PKP 火車或 PKS 巴士，車程 1.5 小時。建議事先吃飽，到當地情緒可能很難吃東西。</div>
+        <div class="tl-tags"><span class="tag tag-green">已訂</span><span class="tag tag-purple">心理準備</span></div>
+        <a class="map-link" href="https://maps.google.com/?q=Auschwitz-Birkenau+Memorial" target="_blank">📍 奧斯威辛</a>
+        <button class="history-toggle" onclick="toggleHistory(this)">📖 歷史背景（重要）▾</button>
+        <div class="history-box"><strong>奧斯威辛—比克瑙（Auschwitz-Birkenau）</strong>是二戰時德國納粹在波蘭建立的最大滅絕營，運作期間 1940–1945 年，共造成約<em>110 萬人死亡</em>，其中 90% 為猶太人，其餘包括波蘭人、蘇聯戰俘、吉普賽人、殘障者、政治犯。奧斯威辛一號（Auschwitz I）是舊兵營改建的懲罰營，著名入口鐵鑄標語 <em>"Arbeit Macht Frei"（勞動使人自由）</em>是對受害者的殘忍欺騙。一號目前是博物館，展示大量遺物：2 噸人類頭髮、14 萬雙鞋子、數千個行李箱（上面都還寫著主人的名字和地址）。<strong>比克瑙（Auschwitz II-Birkenau）</strong>規模更大，配備毒氣室與焚化爐，設計專為大規模屠殺而建。1945 年 1 月 27 日被蘇聯紅軍解放，聯合國將此日定為「國際大屠殺紀念日」。<em>建議：</em>參觀後回到克拉科夫，找個安靜的地方喝杯咖啡，允許自己慢慢消化這份重量。</div>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-card">
+        <div class="tl-time">16:30（體力允許）</div><div class="tl-name">🐉 瓦維爾城堡 + 噴火龍</div>
+        <div class="tl-desc">城堡每幾分鐘噴一次真火，傍晚的光線加上河景特別美。</div>
+        <a class="map-link" href="https://maps.google.com/?q=Wawel+Castle+Krakow" target="_blank">📍 瓦維爾城堡</a>
+        <button class="history-toggle" onclick="toggleHistory(this)">📖 歷史故事 ▾</button>
+        <div class="history-box"><strong>瓦維爾城堡（Wawel Royal Castle）</strong>建於 10 世紀，是波蘭皇室居所超過 500 年。城堡內的<strong>瓦維爾大教堂</strong>是波蘭最神聖的場所，共有 18 座禮拜堂安葬著歷代波蘭國王，包括建立波蘭的卡齊米日大帝。「波蘭版凡爾賽」形容常見，但它比凡爾賽更早近兩百年就達到這樣的宏偉規模。<strong>瓦維爾龍的傳說：</strong>遠古時代惡龍盤踞山下洞穴，克拉科夫人每週必須奉上一頭牛，若有遲誤就掠走少女。國王懸賞剿龍，勇士英雄皆敗。最後一名鞋匠學徒把塞滿硫磺的羊皮扔給惡龍，龍吃下後烈火灼燒，狂奔至維斯瓦河邊拼命飲水，最終因喝水過量爆炸身亡。那個鞋匠學徒後來娶了公主，成為克拉科夫的英雄。龍的洞穴至今仍開放參觀（Smocza Jama）！</div>
+      </div></div>
+    </div>
+
+    <div id="krakow-d56" class="timeline" style="display:none;">
+      <div class="aag-strip">
+        <div class="aag-title">⚡ 今日一眼速覽 — 猶太區 + 夜車</div>
+        <div class="aag-row">
+          <div class="aag-step"><div class="aag-pill"><span class="aag-time">10:00</span>🕍 Kazimierz猶太區・鷹藥房（週三免費）</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill"><span class="aag-time">11:30</span>🏭 辛德勒工廠（Podgórze區，需2小時）</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill"><span class="aag-time">14:00</span>🎨 MOCAK博物館</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill"><span class="aag-time">15:30</span>🪑 英雄廣場70把椅子</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill transport booked"><span class="aag-time">23:00</span>📍 到站・23:45 Flixbus發車</div></div>
+        </div>
+        <div class="aag-note">🚌 Flixbus已訂，23:00前到站。晚上在站附近吃晚餐、收拾行李。從卡其米日到辛德勒工廠需越過維斯瓦河，約步行20分鐘或搭公車。</div>
+      </div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-card">
+        <div class="tl-time">10:00</div><div class="tl-name">🕍 Kazimierz 卡其米日猶太區</div>
+        <div class="tl-desc">猶太區英雄廣場（70 把椅子）、鷹藥房（<strong>週三免費</strong>！）</div>
+        <a class="map-link" href="https://maps.google.com/?q=Kazimierz+Krakow" target="_blank">📍 卡其米日</a>
+        <button class="history-toggle" onclick="toggleHistory(this)">📖 歷史故事 ▾</button>
+        <div class="history-box"><strong>卡其米日（Kazimierz）</strong>由卡其米日大帝（Casimir the Great, 在位 1333–1370）建立，他以善待猶太人著稱——1335 年頒布特許狀，保護猶太人免受迫害，大批猶太人從西歐遷入此地定居。鼎盛時期，卡其米日擁有歐洲最重要的猶太研究中心之一，拉比學院吸引各地學者。<em>二戰前</em>：此區約有 6 萬名猶太居民，有自己的語言（意第緒語）、學校、劇場、報紙。<em>二戰後</em>：幾乎一個不剩——大多數在集中營遇難，少數幸存者移民以色列或美國。<strong>英雄廣場的 70 把椅子</strong>裝置藝術：象徵 1941 年 3 月，納粹下令猶太人 20 分鐘內帶少量行李，到廣場集合等候被遷往 Podgórze 隔都——他們坐在椅子上的最後一刻，是離開家園的最後記憶。</div>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot transport"></div><div class="tl-card">
+        <div class="tl-time">11:10</div><div class="tl-name">🚶 步行越橋 → Podgórze 區（約20分鐘）</div>
+        <div class="tl-desc">從卡其米日越過維斯瓦河進入 Podgórze 區——這是二戰時納粹設立的猶太人隔都（Ghetto），辛德勒工廠就在此區。步行過橋是最適合的方式，沿途可感受兩岸歷史對比。</div>
+        <div class="tl-tags"><span class="tag tag-blue">步行約 20 分鐘</span></div>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-card">
+        <div class="tl-time">11:30</div><div class="tl-name">🏭 辛德勒工廠（提前訂票！）</div>
+        <div class="tl-desc">二戰最完整的互動式博物館之一，需 2 小時。展覽以當時的克拉科夫猶太人視角呈現，不只是辛德勒的故事。</div>
+        <a class="map-link" href="https://maps.google.com/?q=Oskar+Schindler's+Enamel+Factory+Krakow" target="_blank">📍 辛德勒工廠</a>
+        <button class="history-toggle" onclick="toggleHistory(this)">📖 歷史故事 ▾</button>
+        <div class="history-box"><strong>奧斯卡·辛德勒（Oskar Schindler, 1908–1974）</strong>的故事遠比電影更複雜。他是投機的商人，1939 年跟隨納粹軍隊進入克拉科夫，趁機接管猶太人的搪瓷工廠，確實最初是為了廉價勞工和謀利。轉折點是 1943 年 3 月他親眼目睹克拉科夫猶太隔都的清洗行動：納粹士兵在街上公開槍殺老人和孩童，連試圖躲藏的殘障者也不放過。辛德勒事後對友人說：「在那個時刻，我知道他們要殺光所有人。」此後他開始傾家蕩產賄賂納粹官員，偽造「軍需品生產」名義，把更多猶太人列入工廠名冊保護。1944 年他謊稱工廠要遷往捷克，帶著 1200 名工人遠離死亡集中營。戰後他的工廠被視為英雄，但他本人卻因曾是納粹黨員無法在德國或以色列安居，輾轉各國潦倒終生。死後，他的名字被刻在耶路撒冷「國際義人紀念館」的榮耀牆上，<em>得救的猶太人後代在他棺木上放滿了石頭——這是猶太傳統中最高的敬意。</em></div>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-card">
+        <div class="tl-time">15:30</div><div class="tl-name">🪑 英雄廣場 70 把椅子 Plac Bohaterów Getta</div>
+        <div class="tl-desc">廣場上散置的 70 把鑄鐵椅子裝置藝術，紀念 1942 年猶太人被驅離隔都前、靜坐等候的最後時刻。旁邊的<strong>鷹藥房（Apteka Pod Orłem）</strong>是二戰時期唯一被允許繼續在隔都內營業的藥房，老闆冒死為猶太人提供庇護和藥品，<strong>週三免費入場！</strong></div>
+        <div class="tl-tags"><span class="tag tag-green">週三免費</span><span class="tag tag-gold">歷史必看</span></div>
+        <a class="map-link" href="https://maps.google.com/?q=Ghetto+Heroes+Square+Krakow" target="_blank">📍 英雄廣場 Google Maps</a>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot transport"></div><div class="tl-card">
+        <div class="tl-time">23:45</div><div class="tl-name">🚌 Flixbus → 布達佩斯（已訂）</div>
+        <div class="tl-desc">建議 23:00 到站。抵達布達佩斯 06:05。</div>
+        <div class="tl-tags"><span class="tag tag-green">已訂</span></div>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- BUDAPEST -->
+  <div id="city-budapest" style="display:none;">
+    <div class="day-selector" id="budapestDays">
+      <button class="day-btn active" onclick="showDay('budapest','d57')">5/7 溫泉+遊船</button>
+      <button class="day-btn" onclick="showDay('budapest','d58')">5/8 城堡山</button>
+      <button class="day-btn" onclick="showDay('budapest','d59')">5/9 市區探索</button>
+    </div>
+    <div id="budapest-d57" class="timeline">
+      <div class="aag-strip">
+        <div class="aag-title">⚡ 今日一眼速覽 — 溫泉 + 英雄廣場 + 遊船</div>
+        <div class="aag-row">
+          <div class="aag-step"><div class="aag-pill transport"><span class="aag-time">06:05</span>🚌 Flixbus抵達・寄行李</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill booked"><span class="aag-time">06:30</span>🛁 薩切尼溫泉（6:00開門）</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill"><span class="aag-time">10:30</span>🏛️ 英雄廣場・渥伊達奇城堡・音樂之家</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill food"><span class="aag-time">11:30</span>☕ Gundel Café</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill transport"><span class="aag-time">13:00</span>🚇 M1→放行李休息</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill transport"><span class="aag-time">16:00</span>🚇 M2紅線→Kossuth tér</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill"><span class="aag-time">16:30</span>🏛️ 國會大廈・鞋子紀念碑</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill food booked"><span class="aag-time">18:30</span>🍽️ Trattoria（已訂）</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill booked"><span class="aag-time">21:20</span>🚢 多瑙河遊船（已訂）</div></div>
+        </div>
+        <div class="aag-note">💱 換匯：Zena Change（magic shop魔術用品旁）。⚠️ Gold change 已歇業！千萬不要機場換。刷卡選福林（HUF）結帳匯率更好。帶泳衣毛巾拖鞋！</div>
+      </div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-card">
+        <div class="tl-time">06:00–10:00</div><div class="tl-name">🛁 薩切尼溫泉浴場（6:00 開門！）</div>
+        <div class="tl-desc">Good Morning 票（21:00 前現場買），兩人加購一個 Cabin。<strong>帶泳衣、毛巾、拖鞋！</strong>換匯：Zena Change（magic shop 旁），千萬不要機場換匯！</div>
+        <div class="tl-tags"><span class="tag tag-orange">帶泳衣毛巾拖鞋！</span><span class="tag tag-gold">加購 Cabin</span></div>
+        <a class="map-link" href="https://maps.google.com/?q=Szechenyi+Thermal+Bath+Budapest" target="_blank">📍 薩切尼溫泉</a>
+        <button class="history-toggle" onclick="toggleHistory(this)">📖 歷史故事 ▾</button>
+        <div class="history-box"><strong>布達佩斯的溫泉文化</strong>有超過 2000 年歷史。羅馬時代軍事重鎮 Aquincum（今日布達舊城區）就已大規模利用地下溫泉，考古遺址至今可見。最顯著的文化輸入來自<strong>鄂圖曼土耳其統治時期（1541–1686 年）</strong>——150 年間，土耳其蘇丹在布達建造了超過 10 座浴場，許多至今仍在使用（如基拉利浴場、盧達斯浴場）。土耳其人把泡澡視為宗教淨禮，也是社交生活核心。1686 年奧地利收復布達後，溫泉文化非但沒有消失，反而與哈布斯堡的醫療療養傳統結合，18–19 世紀建起了更多豪華浴場。<strong>薩切尼浴場（Széchenyi）</strong>建於 1913 年，是布達佩斯地下 1000 公尺鑿出的溫泉，水溫高達 77°C，歐洲最大溫泉建築群，那棟新巴洛克黃色宮殿式建築美到讓人忘記自己是來泡澡的。Sparties（週末夜晚泡澡派對）是布達佩斯獨有文化，有趣的時代產物。</div>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-card">
+        <div class="tl-time">10:30</div><div class="tl-name">🏛️ 英雄廣場 → 渥伊達奇城堡 → 🎵 音樂之家</div>
+        <div class="tl-desc">大天使加百列雕像、千年紀念柱，14 位匈牙利歷史領袖。渥伊達奇城堡仿建特蘭西瓦尼亞風格。然後步行到旁邊的<strong>音樂之家（House of Music Hungary）</strong>——日本建築師 Sou Fujimoto 設計的白色穿孔屋頂建築，2022 年新開幕，是世界最受矚目的音樂博物館之一，外觀極具設計感，必拍！</div>
+        <div class="tl-tags"><span class="tag tag-gold">停留 1 小時</span><span class="tag tag-blue">音樂之家 2022 新開幕</span></div>
+        <a class="map-link" href="https://maps.google.com/?q=Heroes+Square+Budapest" target="_blank">📍 英雄廣場</a>
+        <a class="map-link" href="https://maps.google.com/?q=House+of+Music+Hungary+Budapest" target="_blank">📍 音樂之家</a>
+        <button class="history-toggle" onclick="toggleHistory(this)">📖 歷史故事 ▾</button>
+        <div class="history-box"><strong>英雄廣場（Hősök tere）</strong>建於 1896 年，是為慶祝匈牙利建國 1000 年（Magyar 馬扎爾民族 896 年入主喀爾巴阡盆地）而建。廣場中央 36 公尺高的千年紀念柱頂端，站著的是<strong>大天使加百列（Gábor arkangyal）</strong>，他手持匈牙利神聖王冠和雙十字架——傳說他在夢中告訴第一位匈牙利國王伊什特萬，要接受基督教受洗。柱子下方是阿爾帕德（Árpád，馬扎爾部族聯盟首領）和 6 位部族酋長的騎馬群像。廣場前方地面有一塊石板，所有匈牙利的國家葬禮儀式從此出發，包括 1989 年共產政權崩潰前夕，被秘密處決的革命英雄納吉·伊姆雷（Nagy Imre）的重葬儀式，25 萬人聚集，成為共黨倒台的轉折點。</div>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-card">
+        <div class="tl-time">16:00</div><div class="tl-name">🏛️ 國會大廈（入內）+ 鞋子紀念碑</div>
+        <div class="tl-desc">搭 M2 紅線到 Kossuth Lajos tér。入內可看聖伊什特萬王冠。鞋子紀念碑：60 雙鐵鞋沿多瑙河排列。</div>
+        <a class="map-link" href="https://maps.google.com/?q=Hungarian+Parliament+Building" target="_blank">📍 國會大廈</a>
+        <button class="history-toggle" onclick="toggleHistory(this)">📖 歷史故事 ▾</button>
+        <div class="history-box"><strong>匈牙利國會大廈</strong>建於 1885–1904 年，是世界第三大國會建築。96 公尺的穹頂高度特意對應匈牙利建國的<em>896 年</em>。大廈供奉著<strong>聖伊什特萬王冠（Holy Crown of Hungary）</strong>，是整個匈牙利民族的最神聖象徵——沒有這頂王冠，匈牙利君主都不算合法即位。王冠在二戰末期被秘密帶到奧地利，隨後落入美軍手中藏在美國 Fort Knox，直到 1978 年才歸還匈牙利。<strong>多瑙河岸鞋子（Cipők a Duna-parton）</strong>是以色列裔導演 Can Togay 與雕塑家 Gyula Pauer 合作，2005 年設立。60 雙各式各樣的鑄鐵鞋（有小孩的、女人的、男人的鞋子）沿河排列，朝向河面，紀念 1944–1945 年匈牙利法西斯「<em>箭十字黨（Nyilaskeresztes Párt）</em>」將數萬名猶太人帶到河岸邊，命令他們脫鞋，然後槍殺推入冰冷多瑙河的暴行——鞋子留下，人消失了。</div>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot food"></div><div class="tl-card">
+        <div class="tl-time">18:30</div><div class="tl-name">🍽️ Trattoria Pomo D'Oro（已訂）</div>
+        <div class="tl-desc">已訂位 18:30！記得確認。布達佩斯慣例：不找零，直接告知要付的整數金額。</div>
+        <div class="tl-tags"><span class="tag tag-green">已訂</span></div>
+        <a class="map-link" href="https://maps.google.com/?q=Trattoria+Pomo+d'Oro+Budapest" target="_blank">📍 餐廳</a>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-card">
+        <div class="tl-time">21:20</div><div class="tl-name">🚢 多瑙河夜間遊船（已訂）</div>
+        <div class="tl-desc">已訂票！夜晚從水上看布達佩斯，國會大廈燈光倒映多瑙河，號稱歐洲最美夜景。</div>
+        <div class="tl-tags"><span class="tag tag-green">已訂 21:20</span></div>
+      </div></div>
+    </div>
+    <div id="budapest-d58" class="timeline" style="display:none;">
+      <div class="aag-strip">
+        <div class="aag-title">⚡ 今日一眼速覽 — 城堡山全日</div>
+        <div class="aag-row">
+          <div class="aag-step"><div class="aag-pill transport"><span class="aag-time">09:30</span>🚌 16號巴士 or 纜車上山</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill"><span class="aag-time">10:00</span>🗼 瑪麗亞瑪丹娜塔</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill booked"><span class="aag-time">12:00</span>☢️ 岩石醫院（已預約 1792）</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill food"><span class="aag-time">13:00</span>🍽️ Royal Guard Café午餐</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill"><span class="aag-time">14:00</span>🏰 漁人堡・馬加什教堂・聖伊斯特萬碑</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill"><span class="aag-time">15:30</span>🏛️ 布達城堡歷史博物館</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill"><span class="aag-time">19:00</span>🌃 漁人堡夜景</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill transport"><span class="aag-time">20:30</span>🚌 16號巴士下山</div></div>
+        </div>
+        <div class="aag-note">🚡 纜車現場買票，景觀更好。布達佩斯卡可搭 16 號巴士（免費）。漁人堡白天和夜晚各有不同美，都值得停留。</div>
+      </div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-card">
+        <div class="tl-time">09:30</div><div class="tl-name">搭 16 號巴士 / 纜車上城堡山</div>
+        <div class="tl-desc">布達佩斯卡可搭公車；纜車現場買票（景觀更好）。</div>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-card">
+        <div class="tl-time">10:00</div><div class="tl-name">🗼 瑪麗亞瑪丹娜塔 Mária Magdolna Torony</div>
+        <div class="tl-desc">城堡山上唯一倖存的中世紀教堂鐘塔（二戰中主體被炸毀，僅塔樓保留）。可爬頂俯瞰整個城堡山，是俯拍城堡區的好位置，票價便宜，遊客稀少。</div>
+        <div class="tl-tags"><span class="tag tag-gold">停留 30 分鐘</span><span class="tag tag-blue">遊客少・人少角度好</span></div>
+        <a class="map-link" href="https://maps.google.com/?q=Mária+Magdolna+Tower+Budapest" target="_blank">📍 瑪麗亞瑪丹娜塔</a>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-card">
+        <div class="tl-time">10:30</div><div class="tl-name">☢️ 岩石醫院（已預約 12:00）</div>
+        <div class="tl-desc">預訂號碼 1792。二戰秘密地下醫院＋冷戰核子掩體，蠟像展覽非常震撼。</div>
+        <a class="map-link" href="https://maps.google.com/?q=Hospital+in+the+Rock+Budapest" target="_blank">📍 岩石醫院</a>
+        <button class="history-toggle" onclick="toggleHistory(this)">📖 歷史故事 ▾</button>
+        <div class="history-box"><strong>岩石醫院（Sziklakórház Atombunker）</strong>鑿建於布達城堡山石灰岩岩體中，始建於 1930 年代末，二戰期間成為秘密軍事醫院。1944–1945 年布達佩斯圍城戰（長達 50 天！）期間，此處超負荷收治了超過 600 名傷患，本來只設計容納 200 人。蘇聯軍隊的炮擊使整個城堡山的地上建築幾乎全毀，地下醫院成了唯一的生存空間。1950 年代冷戰高峰，此處被秘密擴建為核子掩體，配備了獨立電力、水源、手術室，可供數百人在核攻擊後存活數週。直到 2002 年才對公眾開放，展示的蠟像逼真重現了手術場景、病患、護士，配上原版照明，非常真實。<em>布達佩斯圍城是二戰歐洲戰場規模最慘烈的城市戰之一，全城 80% 建築被摧毀，多瑙河上所有橋梁被炸斷，10 萬名平民死亡。</em></div>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-card">
+        <div class="tl-time">14:00</div><div class="tl-name">🏰 漁人堡（白天）+ 馬加什教堂 + 聖伊斯特萬騎馬碑</div>
+        <div class="tl-desc">7 座塔象徵 7 部族，白天藍天配白色石堡絕美。馬加什教堂彩色菱形屋頂，路上注意地下迷宮入口！漁人堡前廣場有<strong>聖伊斯特萬（St. Stephen）騎馬紀念碑</strong>——匈牙利建國之王，手持雙十字架，是城堡山最具代表性雕像，必拍！</div>
+        <div class="tl-tags"><span class="tag tag-gold">停留 1 小時</span><span class="tag tag-blue">地下迷宮入口注意看！</span></div>
+        <a class="map-link" href="https://maps.google.com/?q=Fisherman's+Bastion+Budapest" target="_blank">📍 漁人堡</a>
+        <button class="history-toggle" onclick="toggleHistory(this)">📖 歷史故事 ▾</button>
+        <div class="history-box"><strong>漁人堡（Halászbástya）</strong>是建築師弗里傑什·舒勒克在 1895–1902 年重建城牆時新設計的，帶有刻意的「羅曼蒂克中世紀」風格，並非真正的防禦工事，而是一座觀景台。7 座塔代表 896 年率領馬扎爾民族定居此地的 7 個部族首領。「漁人堡」這個名字來自中世紀時負責守衛這段城牆的漁民行會——他們用魚換取保護城市的特權。<strong>馬加什教堂（Mátyás-templom）</strong>最早建於 11 世紀，數次被改建。其中最戲劇性的一次是 1686 年：鄂圖曼土耳其人將它改成清真寺，牆上的抹灰裡藏著舊有的聖母瑪麗亞馬賽克。當奧地利軍隊攻打布達時，一顆炮彈擊中清真寺牆壁，抹灰剝落，聖母馬賽克重現——據說土耳其守軍見狀大受驚嚇，士氣瓦解，布達就此光復。</div>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-card">
+        <div class="tl-time">19:00</div><div class="tl-name">🌃 漁人堡夜景（傍晚再來一次！）</div>
+        <div class="tl-desc">夜間燈光照亮佩斯區全景，多瑙河兩岸燈火輝煌，是全程最美夜景之一。</div>
+      </div></div>
+    </div>
+    <div id="budapest-d59" class="timeline" style="display:none;">
+      <div class="aag-strip">
+        <div class="aag-title">⚡ 今日一眼速覽 — 市區全日探索</div>
+        <div class="aag-row">
+          <div class="aag-step"><div class="aag-pill food"><span class="aag-time">08:00</span>🛒 M4→中央市場（週六早去！）</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill"><span class="aag-time">09:30</span>🌉 自由橋・岩石教堂（Gellért山）</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill transport"><span class="aag-time">10:30</span>🚃 2號電車（河岸景觀！）→市中心</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill"><span class="aag-time">11:00</span>⛪ 聖伊什特萬聖殿・木乃伊右手</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill food"><span class="aag-time">12:30</span>☕ 中央咖啡館 Central Kávéház</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill"><span class="aag-time">14:00</span>🎭 安德拉什大道・歌劇院</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill"><span class="aag-time">15:30</span>😱 恐怖之屋（1.5小時）</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill food"><span class="aag-time">18:00</span>☕ 紐約咖啡館（4/6號電車）</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill"><span class="aag-time">20:00</span>🌸 瑪格麗特島・音樂噴泉</div></div>
+        </div>
+        <div class="aag-note">🚃 2號電車記得搶靠多瑙河的窗座！自由橋步行可到岩石教堂（山上）。蓋雷爾特山可搭27號巴士上山看城市公園夜景路線（可選）。</div>
+      </div>
+      <div class="tl-item"><div class="tl-dot food"></div><div class="tl-card">
+        <div class="tl-time">08:00</div><div class="tl-name">🛒 中央市場 Nagycsarnok（Langos 早點 + 伴手禮）</div>
+        <div class="tl-desc">M4 到 Fővám tér。買紅椒粉、鵝肝醬、Tokaji 貴腐酒。<strong>週六早去人少！</strong>二樓有傳統手工刺繡。</div>
+        <div class="tl-tags"><span class="tag tag-orange">週六要早去</span></div>
+        <a class="map-link" href="https://maps.google.com/?q=Great+Market+Hall+Budapest" target="_blank">📍 中央市場</a>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-card">
+        <div class="tl-time">09:30</div><div class="tl-name">🌉 自由橋 Liberty Bridge → 岩石教堂 Cave Church</div>
+        <div class="tl-desc">市場正對面是<strong>自由橋（Szabadság híd）</strong>——綠色鐵橋，橋頭有匈牙利神話中的金鷹（Turul）鑄像，拍照很美！過橋後沿山路步行 10 分鐘即可到達<strong>岩石教堂（Sziklatemplom）</strong>——鑿建於蓋雷爾特山石灰岩洞穴中的天主教堂，共產黨統治時期被水泥封牆，1989 年才重新開放，獨特的天然洞穴空間令人印象深刻。</div>
+        <div class="tl-tags"><span class="tag tag-gold">停留 1 小時</span><span class="tag tag-blue">步行可達</span></div>
+        <a class="map-link" href="https://maps.google.com/?q=Liberty+Bridge+Budapest" target="_blank">📍 自由橋</a>
+        <a class="map-link" href="https://maps.google.com/?q=Cave+Church+Budapest+Gellert+Hill" target="_blank">📍 岩石教堂</a>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot transport"></div><div class="tl-card">
+        <div class="tl-time">10:30</div><div class="tl-name">🚃 搭 2 號電車（河岸景觀位！）→ 市中心</div>
+        <div class="tl-desc">布達佩斯最美的交通工具！沿多瑙河行駛，右側（靠河）窗位可拍到城堡山、鍊橋、國會大廈連成一線的全景。<strong>請搶靠河那側的座位！</strong>搭幾站到 Vigadó tér 或 Deák tér 下車。</div>
+        <div class="tl-tags"><span class="tag tag-blue">搶靠河窗座！</span></div>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-card">
+        <div class="tl-time">11:00</div><div class="tl-name">⛪ 聖伊什特萬聖殿（看木乃伊右手！）</div>
+        <div class="tl-desc">匈牙利最大教堂。木乃伊右手投幣後會有燈光照亮，登頂看全市景色。</div>
+        <a class="map-link" href="https://maps.google.com/?q=St+Stephen's+Basilica+Budapest" target="_blank">📍 聖伊什特萬聖殿</a>
+        <button class="history-toggle" onclick="toggleHistory(this)">📖 歷史故事 ▾</button>
+        <div class="history-box"><strong>聖伊什特萬一世（Stephen I, 967–1038）</strong>是匈牙利最重要的歷史人物，被視為國父。他把分散的馬扎爾部落整合成基督教王國，接受教皇格里哥利五世贈予的神聖王冠（西元 1000 年聖誕節），從此成為合法君主。他死後教皇宣布其為聖人。<strong>「聖右手（Szent Jobb）」</strong>傳說是他真實的右手木乃伊，13 世紀教皇承認其為神聖聖物。每年 8 月 20 日（匈牙利建國日暨國慶日），聖右手會在布達佩斯街頭遊行展示，數十萬市民沿路致敬，隨後在多瑙河上施放煙火。<strong>聖殿工程</strong>從 1851 年起建，中途 1868 年穹頂因設計不良崩塌，重新設計後繼續建造，整整花了 54 年才竣工（1905 年）。</div>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot food"></div><div class="tl-card">
+        <div class="tl-time">12:30</div><div class="tl-name">☕ 中央咖啡館 Central Kávéház（午餐 / 下午茶）</div>
+        <div class="tl-desc">1887 年創立的百年咖啡館，新文藝復興建築，高挑拱廊，有鋼琴現場演奏。氣氛優雅！點 Melange 咖啡配傳統午餐，是感受布達佩斯黃金時代最好的方式。</div>
+        <div class="tl-tags"><span class="tag tag-orange">午餐推薦</span><span class="tag tag-gold">百年咖啡館</span></div>
+        <a class="map-link" href="https://maps.google.com/?q=Central+Kavehaz+Budapest" target="_blank">📍 中央咖啡館</a>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-card">
+        <div class="tl-time">14:00</div><div class="tl-name">🎭 安德拉什大道（散步→國家歌劇院）</div>
+        <div class="tl-desc">布達佩斯的「香榭麗舍大道」，全長約 2.5 公里，兩側是法國文藝復興式豪宅。中途路過<strong>國家歌劇院</strong>外觀（可選入內參觀）。整條大道是 UNESCO 世界遺產。</div>
+        <div class="tl-tags"><span class="tag tag-gold">世界遺產大道</span></div>
+        <a class="map-link" href="https://maps.google.com/?q=Andrassy+Avenue+Budapest" target="_blank">📍 安德拉什大道</a>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-card">
+        <div class="tl-time">15:30</div><div class="tl-name">😱 恐怖之屋 House of Terror</div>
+        <div class="tl-desc">安德拉什大道 60 號，納粹和共黨兩種極權統治的歷史見證，需 1.5 小時。建議提前訂票。</div>
+        <div class="tl-tags"><span class="tag tag-gold">停留 1.5 小時</span></div>
+        <a class="map-link" href="https://maps.google.com/?q=House+of+Terror+Budapest" target="_blank">📍 恐怖之屋</a>
+        <button class="history-toggle" onclick="toggleHistory(this)">📖 歷史故事 ▾</button>
+        <div class="history-box"><strong>恐怖之屋（Terror Háza）</strong>這棟建築先後是匈牙利<strong>箭十字黨</strong>（1944–45，納粹傀儡政府）和<strong>ÁVH（匈牙利國家安全局）</strong>（1945–1956，共黨秘密警察）的總部，是匈牙利兩段最黑暗歷史的物理見證。地下牢房、刑訊室、審訊記錄完整保存。博物館 2002 年開幕，以多媒體方式呈現兩種極權統治的暴行，包括 ÁVH 的「思想犯」審訊流程和箭十字黨屠殺猶太人的詳細記錄。<strong>1956 年匈牙利革命</strong>：10 月 23 日，數萬名市民和大學生上街示威，推倒了史達林雕像。蘇聯軍隊短暫撤退後，納吉·伊姆雷成立改革政府，宣布退出華沙公約。然而 11 月 4 日，蘇聯調入 1000 輛坦克重新進攻，鎮壓歷時兩週，約 2700 名匈牙利人犧牲，20 萬人逃亡西方。</div>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot food"></div><div class="tl-card">
+        <div class="tl-time">18:00</div><div class="tl-name">☕ 紐約咖啡館 New York Café（4/6 號電車）</div>
+        <div class="tl-desc">號稱「世界最美咖啡館」，巴洛克金碧輝煌，必打卡！搭 4/6 號電車，站名 Wesselényi utca。</div>
+        <a class="map-link" href="https://maps.google.com/?q=New+York+Cafe+Budapest" target="_blank">📍 紐約咖啡館</a>
+        <button class="history-toggle" onclick="toggleHistory(this)">📖 歷史故事 ▾</button>
+        <div class="history-box"><strong>紐約咖啡館（New York Kávéház）</strong>1894 年開幕，位於紐約人壽保險公司大樓底層，黃金時代是布達佩斯文學界的聖地。傳說開幕當天，作家們把大門鑰匙投入多瑙河，確保咖啡館 24 小時永不打烊。二戰後被共黨政府改作倉庫，2006 年由義大利 Boscolo 酒店斥資修復重現輝煌。點最便宜的咖啡也可以坐在金碧輝煌的大廳感受氛圍。</div>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-card">
+        <div class="tl-time">20:00</div><div class="tl-name">🌸 瑪格麗特島 Margaret Island（音樂噴泉）</div>
+        <div class="tl-desc">多瑙河中央的小島公園，搭路面電車前往（或從瑪格麗特橋步行入島）。夜晚有<strong>音樂噴泉</strong>表演（噴泉隨音樂起舞，燈光效果很美）。島上可散步吹涼風，享受寧靜夜景。</div>
+        <div class="tl-tags"><span class="tag tag-gold">音樂噴泉</span><span class="tag tag-blue">路面電車可達</span></div>
+        <a class="map-link" href="https://maps.google.com/?q=Margaret+Island+Budapest" target="_blank">📍 瑪格麗特島</a>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-card">
+        <div class="tl-time">21:00（可選）</div><div class="tl-name">🌆 蓋雷爾特山夜景路線</div>
+        <div class="tl-desc">從自由橋搭 <strong>27 號巴士</strong>上蓋雷爾特山，沿路線：<strong>岩石教堂 → 城市公園觀景台 → 多瑙河對岸看匈牙利國會大廈</strong>全景燈火。是俯瞰布達佩斯最壯觀的制高點，夜晚的國會大廈燈光反射河面極美。體力允許強烈推薦！</div>
+        <div class="tl-tags"><span class="tag tag-gold">夜景推薦</span><span class="tag tag-blue">27號巴士上山</span></div>
+        <a class="map-link" href="https://maps.google.com/?q=Gellert+Hill+Budapest" target="_blank">📍 蓋雷爾特山觀景台</a>
+      </div></div>
+    </div>
+  </div>
+
+  <!-- VIENNA -->
+  <div id="city-vienna" style="display:none;">
+    <div class="day-selector" id="viennaDays">
+      <button class="day-btn active" onclick="showDay('vienna','d510')">5/10 美泉宮+歌劇</button>
+      <button class="day-btn" onclick="showDay('vienna','d511')">5/11 早晨→回台灣</button>
+    </div>
+    <div id="vienna-d510" class="timeline">
+      <div class="aag-strip">
+        <div class="aag-title">⚡ 今日一眼速覽 — 抵達維也納 · 美泉宮 · 歌劇之夜</div>
+        <div class="aag-row">
+          <div class="aag-step"><div class="aag-pill food"><span class="aag-time">途中</span>🍔 最美麥當勞（Nyugati pu 站旁，出發前打卡）</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill transport"><span class="aag-time">11:58</span>🚆 RegioJet 出發</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill transport"><span class="aag-time">14:32</span>🏙️ 抵達 Wien Hbf → 步行 5 分鐘到 Leonardo Hotel</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill transport"><span class="aag-time">15:30</span>🚇 U4→Schönbrunn→美泉宮</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill"><span class="aag-time">16:00</span>🏰 美泉宮花園・宮殿外觀（輕鬆逛）</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill food"><span class="aag-time">18:00</span>🍽️ 晚餐（歌劇院附近）</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill booked"><span class="aag-time">19:30</span>🎭 維也納國家歌劇院 Staatsoper</div></div>
+        </div>
+        <div class="aag-note">🏨 Leonardo Hotel Vienna Hbf 就在中央車站旁，放下行李步行可達 U4。⚠️ 美泉宮抵達較晚，以花園散步為主，明早（5/11）已有早餐Buffet，可輕鬆出發。🎭 歌劇票請提前在官網 www.wiener-staatsoper.at 購買，或入場前在售票口購立位票（Stehplatz，約 €3–10，需排隊）。</div>
+      </div>
+      <div class="tl-item"><div class="tl-dot food"></div><div class="tl-card">
+        <div class="tl-time">出發前（布達佩斯 Nyugati pu 站旁）</div><div class="tl-name">🍔 最美麥當勞 — Nyugati pályaudvar</div>
+        <div class="tl-desc">布達佩斯西站旁的麥當勞，建於 1872 年新藝術建築內，挑高天花板配水晶吊燈，號稱全球最美麥當勞之一！搭車前去拍照打卡或買早餐。</div>
+        <div class="tl-tags"><span class="tag tag-orange">全球最美麥當勞</span><span class="tag tag-blue">Nyugati pu 站旁</span></div>
+        <a class="map-link" href="https://maps.google.com/?q=McDonald%27s+Nyugati+Budapest" target="_blank">📍 Google Maps</a>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot transport"></div><div class="tl-card">
+        <div class="tl-time">11:58 → 14:32</div><div class="tl-name">🚆 RegioJet 布達佩斯 → 維也納中央車站（Wien Hbf）</div>
+        <div class="tl-desc">已訂票。抵達 Wien Hbf 後，<strong>Leonardo Hotel Vienna Hbf 就在車站旁步行 5 分鐘內</strong>，不需搭地鐵，直接拖行李去 check in！</div>
+        <div class="tl-tags"><span class="tag tag-green">已訂</span><span class="tag tag-gold">步行抵達飯店</span></div>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot sleep"></div><div class="tl-card">
+        <div class="tl-time">14:45</div><div class="tl-name">🏨 Leonardo Hotel Vienna Hbf — Check In</div>
+        <div class="tl-desc">住宿費用 <strong>4,148 TWD（含早餐 Buffet）</strong>，位置極佳，緊鄰維也納中央車站。明天 5/11 起飛前可從容享用早餐 Buffet 再出發，無需擔心趕車。放行李整理後即可出發。</div>
+        <div class="tl-tags"><span class="tag tag-purple">4,148 TWD 含早餐</span><span class="tag tag-gold">Wien Hbf 旁步行可達</span></div>
+        <a class="map-link" href="https://maps.google.com/?q=Leonardo+Hotel+Vienna+Hauptbahnhof" target="_blank">📍 Leonardo Hotel Google Maps</a>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot transport"></div><div class="tl-card">
+        <div class="tl-time">15:30</div><div class="tl-name">🚇 搭 U4 → Schönbrunn 站 → 美泉宮</div>
+        <div class="tl-desc">從 Wien Hbf 附近搭 U1 到 Karlsplatz，轉 U4 到 Schönbrunn 站，步行約 8 分鐘到宮殿入口。今天以花園散步為主，宮殿內部留明天早上視時間決定。</div>
+        <div class="tl-tags"><span class="tag tag-blue">U1 → Karlsplatz 轉 U4</span><span class="tag tag-gold">約 20 分鐘車程</span></div>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-card">
+        <div class="tl-time">16:00–17:30</div><div class="tl-name">🏰 美泉宮 Schönbrunn — 花園 · 凱旋門</div>
+        <div class="tl-desc">抵達較晚，以<strong>花園漫步 + 爬上山丘凱旋門看全景</strong>為主（免費！）。凱旋門俯瞰宮殿和維也納市區的角度是必拍經典畫面。若有餘力可買票入宮殿內部（建議買 Grand Tour，約 €26）。</div>
+        <div class="tl-tags"><span class="tag tag-gold">凱旋門免費</span><span class="tag tag-blue">宮殿入場約 €20–26</span></div>
+        <a class="map-link" href="https://maps.google.com/?q=Schönbrunn+Palace+Vienna" target="_blank">📍 美泉宮</a>
+        <button class="history-toggle" onclick="toggleHistory(this)">📖 歷史故事 ▾</button>
+        <div class="history-box"><strong>美泉宮（Schloss Schönbrunn）</strong>最早由皇帝馬蒂亞斯在 1619 年此地發現一口泉水（schöner Brunnen，美麗的泉）命名。現在的宮殿由<strong>瑪麗亞·泰瑞莎（Maria Theresia, 1717–1780）</strong>大規模改建，她有 16 個孩子，把美泉宮變成哈布斯堡家族夏季生活的中心。1762 年年僅 6 歲的莫扎特在此為女皇演奏，結束後跑向小公主要求結婚（被婉拒）。1814–15 年拿破崙戰敗後，<strong>維也納會議</strong>在此進行，塑造此後近百年的歐洲格局，留下「會議跳舞，但不前進」的名言。最後一任皇帝卡爾一世 1918 年在此宣布退位，結束哈布斯堡 600 年統治。</div>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot food"></div><div class="tl-card">
+        <div class="tl-time">18:00</div><div class="tl-name">🍽️ 歌劇前晚餐（歌劇院附近）</div>
+        <div class="tl-desc">回市中心用晚餐，建議選在歌劇院 10 分鐘步行範圍內。幾個選擇：<br>
+        • <strong>Café Landtmann</strong>（環城大道上，維也納最貴族氣的百年咖啡館）<br>
+        • <strong>Do &amp; Co Albertina</strong>（現代奧地利料理，可訂窗邊位看市景）<br>
+        • <strong>Figlmüller</strong>（炸豬排名店，排隊名店但值得，Bäckerstraße 分店較容易訂位）<br>
+        記得預留 19:00–19:15 前抵達歌劇院以便找位就坐。</div>
+        <div class="tl-tags"><span class="tag tag-orange">歌劇前晚餐</span><span class="tag tag-gold">18:00 出發</span></div>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot food"></div><div class="tl-card">
+        <div class="tl-time">19:30</div><div class="tl-name">🎭 維也納國家歌劇院 Wiener Staatsoper</div>
+        <div class="tl-desc">維也納歌劇院是全球最重要的歌劇殿堂之一，每年演出 300 場以上，幾乎每晚不同劇目。<strong>5 月 10 日演出請提前確認節目：</strong><br>
+        🎟️ <strong>訂票方式</strong>：官網 wiener-staatsoper.at 可提前訂位票（€15–300+），或到現場購<strong>立位票 Stehplatz（約 €3–10，需提前 1 小時排隊）</strong>，立位票是維也納最特別的文化體驗！<br>
+        👗 <strong>著裝</strong>：正式但不強制晚禮服，建議媽媽穿較正式的服裝，氣氛更好。<br>
+        ⏰ <strong>入場</strong>：演出前 30 分鐘開門，可先逛美輪美奐的大廳和走廊。中場休息時可去走廊喝香檳。</div>
+        <div class="tl-tags"><span class="tag tag-purple">維也納必訪</span><span class="tag tag-gold">提前訂票</span><span class="tag tag-blue">立位票約 €3–10</span></div>
+        <a class="map-link" href="https://maps.google.com/?q=Vienna+State+Opera" target="_blank">📍 維也納國家歌劇院</a>
+        <button class="history-toggle" onclick="toggleHistory(this)">📖 歷史故事 ▾</button>
+        <div class="history-box"><strong>維也納國家歌劇院（Wiener Staatsoper）</strong>1869 年開幕，是世界三大歌劇院之一（另兩座為米蘭史卡拉、紐約大都會）。開幕首演是莫扎特的《唐喬望尼》。歌劇院由建築師西卡爾斯堡和馮·努爾設計，落成時維也納市民批評外觀太保守，兩位建築師都因此憂鬱而死（一個自盡，一個心臟病發）。二戰末期 1945 年被美軍炸彈擊中，主廳燃燒殆盡，僅正面大廳和部分牆壁倖存。維也納人省吃儉用，在戰後一片廢墟中籌資重建，1955 年 11 月 5 日重開，首演貝多芬《費黛里奧》，成為奧地利主權恢復後最重要的文化象徵。如今維也納歌劇院仍是全球演出場次最多的歌劇院，每年共演出超過 50 部不同劇目。</div>
+      </div></div>
+      <div class="tl-item"><div class="tl-dot transport"></div><div class="tl-card">
+        <div class="tl-time">22:00（演出後）</div><div class="tl-name">返回 Leonardo Hotel</div>
+        <div class="tl-desc">歌劇院到 Wien Hbf 搭地鐵約 10–15 分鐘（U1/U2），或夜間步行穿過市中心也很美。明天早上享用飯店早餐 Buffet，再前往機場。</div>
+        <div class="tl-tags"><span class="tag tag-blue">U1/U2 → Wien Hbf</span></div>
+      </div></div>
+    </div>
+    <div id="vienna-d511" class="timeline" style="display:none;">
+      <div class="aag-strip">
+        <div class="aag-title">⚡ 今日一眼速覽 — 最終早晨 · 15:35 飛回台灣</div>
+        <div class="aag-row">
+          <div class="aag-step"><div class="aag-pill food"><span class="aag-time">07:30</span>🍳 飯店早餐 Buffet（Leonardo Hotel）</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill"><span class="aag-time">09:00</span>🚶 史蒂芬大教堂・格拉本散步・黑死病柱</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill"><span class="aag-time">10:30</span>⛪ 卡爾教堂 Karlskirche（選）・Demel 買伴手禮</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill sleep"><span class="aag-time">12:00</span>🧳 回飯店取行李・整理退稅單</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill transport"><span class="aag-time">13:00</span>🚆 OBB Railjet→機場（15分鐘）</div><span class="aag-arrow">→</span></div>
+          <div class="aag-step"><div class="aag-pill booked"><span class="aag-time">15:35</span>✈️ 維也納起飛！</div></div>
+        </div>
+        <div class="aag-note">⚠️ <strong>15:35 起飛，建議 13:00 前到機場（至少起飛前 2.5 小時）。</strong>OBB Railjet 從 Wien Hbf 出發，約 15–16 分鐘到機場。退稅（Global Blue / Premier Tax Free）在機場辦理。Leonardo Hotel 就在 Wien Hbf 旁，取行李後直接去月台搭車，超方便！</div>
+      </div>
+
+      <div class="tip-box" style="background:linear-gradient(135deg,#1a1a2e,#16213e);color:white;border-color:#c9a84c;">
+        <strong style="color:var(--gold-light);">✈️ 航班更新通知</strong><br>
+        <span style="color:#ddd;">出發：5/11（一）<strong style="color:var(--gold-light);">15:35</strong> 維也納（VIE）→ 台北（TPE）<br>
+        抵達：5/12（二）<strong style="color:var(--gold-light);">16:10</strong> 台北桃園機場<br>
+        建議 <strong style="color:#f0a030;">13:00 前抵達機場</strong>完成報到・退稅・安檢。</span>
+      </div>
+
+      <div class="tl-item"><div class="tl-dot food"></div><div class="tl-card">
+        <div class="tl-time">07:30</div><div class="tl-name">🍳 Leonardo Hotel 早餐 Buffet（含在房價內！）</div>
+        <div class="tl-desc">住宿含早餐 Buffet，好好享用最後一頓豐盛早餐！補充體力後才出門做最後半天的維也納散步。不用急，飯店就在車站旁，取行李到搭車只要幾分鐘。</div>
+        <div class="tl-tags"><span class="tag tag-green">含在房價 4,148 TWD</span><span class="tag tag-gold">不用趕！飯店就在車站旁</span></div>
+      </div></div>
+
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-card">
+        <div class="tl-time">09:00</div><div class="tl-name">⛪ 史蒂芬大教堂 → 格拉本大街 → 黑死病紀念柱</div>
+        <div class="tl-desc">維也納最核心的步行路線，全程步行約 30–40 分鐘輕鬆漫遊。史蒂芬大教堂外觀拍照、格拉本大道逛街、聖伯多祿教堂外觀欣賞。早晨 9 點遊客最少，光線最美！</div>
+        <div class="tl-tags"><span class="tag tag-gold">早晨遊客少</span></div>
+        <a class="map-link" href="https://maps.google.com/?q=Stephansdom+Vienna" target="_blank">📍 史蒂芬大教堂</a>
+        <a class="map-link" href="https://maps.google.com/?q=Graben+Vienna" target="_blank">📍 格拉本大街</a>
+        <button class="history-toggle" onclick="toggleHistory(this)">📖 歷史故事 ▾</button>
+        <div class="history-box"><strong>史蒂芬大教堂（Stephansdom）</strong>始建於 1137 年，南塔高 136 公尺。教堂屋頂有 23 萬片手工彩色瓦片，拼出哈布斯堡帝國紋章。地下室安葬了 72 位哈布斯堡王室成員的「內臟」（心臟存奧古斯丁教堂，遺體存卡普辛納教堂，內臟存此）。二戰末期德軍撤退前縱火，市民冒炮火搶救文物，之後用燒毀的鐘鐵重鑄的「Pummerin」大鐘，每年新年午夜零時敲響，是奧地利最具象徵性的聲音。<strong>格拉本大街</strong>的名字意為「壕溝」，羅馬時代此處是軍營護城壕。<strong>黑死病紀念柱（Pestsäule）</strong>1693 年完工，皇帝下跪從格拉本爬過街道舉行揭幕式，感謝瘟疫終止——那場鼠疫殺死了維也納三分之一的人口。</div>
+      </div></div>
+
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-card">
+        <div class="tl-time">10:00（可選）</div><div class="tl-name">⛪ 卡爾教堂 Karlskirche + 倒影水池拍照</div>
+        <div class="tl-desc">搭 U1 到 Karlsplatz 站步行可達，或從格拉本步行約 12 分鐘。巴洛克圓頂教堂配前方倒影水池，是維也納最美的打卡角度之一。外觀欣賞不用購票，若時間充裕可入內搭乘全景電梯（約 18 歐）。</div>
+        <div class="tl-tags"><span class="tag tag-gold">外觀免費</span><span class="tag tag-blue">倒影水池必拍</span></div>
+        <a class="map-link" href="https://maps.google.com/?q=Karlskirche+Vienna" target="_blank">📍 卡爾教堂</a>
+      </div></div>
+
+      <div class="tl-item"><div class="tl-dot food"></div><div class="tl-card">
+        <div class="tl-time">10:30</div><div class="tl-name">☕ Demel 買伴手禮（順路）</div>
+        <div class="tl-desc">格拉本旁邊就是 Demel，買幾盒<strong>薩赫蛋糕禮盒</strong>或<strong>蘋果捲</strong>帶回台灣，是維也納最有質感的伴手禮。也可在此喝最後一杯維也納 Melange 咖啡。</div>
+        <div class="tl-tags"><span class="tag tag-orange">最後採購伴手禮</span></div>
+        <a class="map-link" href="https://maps.google.com/?q=Demel+Vienna" target="_blank">📍 Demel</a>
+      </div></div>
+
+      <div class="tl-item"><div class="tl-dot sleep"></div><div class="tl-card">
+        <div class="tl-time">11:30</div><div class="tl-name">🧳 返回 Leonardo Hotel 取行李・整理退稅單</div>
+        <div class="tl-desc">確認所有退稅單據（Global Blue / Premier Tax Free 貼上信封，或直接到機場辦），整理行李，取出貴重物品放手提。<strong>飯店到 Wien Hbf 月台只需步行 5 分鐘，非常從容！</strong></div>
+        <div class="tl-tags"><span class="tag tag-gold">退稅單確認</span></div>
+      </div></div>
+
+      <div class="tl-item"><div class="tl-dot transport"></div><div class="tl-card">
+        <div class="tl-time">12:30</div><div class="tl-name">🚆 OBB Railjet — Wien Hbf → 維也納機場（約 15 分鐘）</div>
+        <div class="tl-desc">從 Wien Hbf 搭 OBB Railjet，約 15–16 分鐘直達機場（Vienna Airport / Wien Flughafen）。每小時多班，不需預訂，買票上車即可。<strong>建議搭 12:30 或 12:45 的班次，13:00 前抵達機場。</strong></div>
+        <div class="tl-tags"><span class="tag tag-blue">OBB Railjet 15 分鐘</span><span class="tag tag-gold">建議 12:30 搭</span></div>
+      </div></div>
+
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-card">
+        <div class="tl-time">13:00–15:00</div><div class="tl-name">🛫 維也納機場 — 報到・安檢・退稅</div>
+        <div class="tl-desc">
+        ① <strong>退稅辦理</strong>：先到海關蓋章（需提示購買商品），再到 Global Blue / Premier Tax Free 退稅窗口或自動退稅機領款。<br>
+        ② <strong>登機報到</strong>：確認登機門，前往安檢。<br>
+        ③ <strong>免稅店</strong>：安檢後可逛機場免稅店、喝杯咖啡，等待登機。<br>
+        ④ 15:35 起飛！
+        </div>
+        <div class="tl-tags"><span class="tag tag-gold">先退稅再安檢</span><span class="tag tag-blue">15:35 準時登機</span></div>
+      </div></div>
+
+      <div class="tl-item"><div class="tl-dot transport"></div><div class="tl-card">
+        <div class="tl-time">15:35 ✈️</div><div class="tl-name">維也納（VIE）→ 台北桃園（TPE）</div>
+        <div class="tl-desc">起飛！飛行時間約 12–13 小時，5/12（二）<strong>16:10 抵達台北</strong>。14 天中歐四國之旅圓滿完成！🎉</div>
+        <div class="tl-tags"><span class="tag tag-blue">15:35 起飛</span><span class="tag tag-gold">5/12 16:10 抵台北</span></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CK TOWN GUIDE ====== -->
+<section id="sec-ck" class="section">
+  <h2 class="section-title">🏰 CK 小鎮完全攻略｜庫倫洛夫 Český Krumlov</h2>
+  <div class="tip-box">
+    <strong>📌 基本資訊</strong>：距布拉格約 170 公里，RegioJet / Flixbus 約 2.5–3 小時｜票價約 200–300 CZK 單程｜下車站選 <strong>Český Krumlov（Špičák）</strong>最近景點｜不需訂導覽可自由漫遊｜<strong>背小包包即可，大行李放 Airbnb！</strong>
+  </div>
+  <h3 style="font-size:16px;font-weight:700;color:var(--dark);margin:0 0 16px;">🗺️ 建議遊覽路線（半日 / 一日）</h3>
+  <div class="ck-grid">
+    <div class="ck-card">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><span class="ck-num">1</span><div class="ck-card-title">城門廣場 Náměstí Svornosti</div></div>
+      <div class="ck-card-sub">📍 小鎮核心廣場</div>
+      <div class="ck-card-desc">從 Špičák 巴士站步行約 10 分鐘即達。廣場中央有 1715 年的黑死病紀念柱，周圍有彩色粉牆的商店和餐廳。從這裡開始漫遊最方便。<br><br>💡 <strong>導遊建議</strong>：廣場邊的 Egon Schiele Art Center 是維也納表現主義畫家席勒的故鄉紀念館，很值得進去看看（門票約 160 CZK）。</div>
+      <a class="map-link" href="https://maps.google.com/?q=Náměstí+Svornosti+Český+Krumlov" target="_blank">📍 Google Maps</a>
+    </div>
+    <div class="ck-card">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><span class="ck-num">2</span><div class="ck-card-title">庫倫洛夫城堡 Castle Complex</div></div>
+      <div class="ck-card-sub">📍 歐洲第二大城堡群</div>
+      <div class="ck-card-desc">城堡本體免費進入外觀，入內有多種票券組合。<strong>必看：</strong><br>• 彩繪塔（Zámecká věž）：爬頂俯瞰 S 形河灣，是 CK 最iconic的視角<br>• 熊坑（Medvědí příkop）：城堡橋下真的有熊！傳承 16 世紀傳統<br>• 巴洛克劇院：17 世紀原版舞台機關，限量導覽<br>• 城堡花園：法式對稱花園加噴泉，夏季夜間有音樂表演<br><br>💡 <strong>票價參考</strong>：Tour I（宮廷）約 250 CZK，Tour II（國家廳）約 250 CZK，劇院特別導覽需另訂</div>
+      <a class="map-link" href="https://maps.google.com/?q=Český+Krumlov+Castle" target="_blank">📍 Google Maps</a>
+    </div>
+    <div class="ck-card">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><span class="ck-num">3</span><div class="ck-card-title">理髮師橋 Lazebnický most</div></div>
+      <div class="ck-card-sub">📍 連接小城與城堡區的古橋</div>
+      <div class="ck-card-desc">小巧的彩繪木橋，橋頭有聖約翰·內波穆克像（和布拉格查理大橋相同！）。從橋上拍城堡倒影效果極佳。<br><br>橋旁的 Latrán 街是城堡山下的最古老街道，沿街都是手工藝品店和玻璃工坊，可在此購買波希米亞水晶。</div>
+      <a class="map-link" href="https://maps.google.com/?q=Lazebnický+most+Český+Krumlov" target="_blank">📍 Google Maps</a>
+    </div>
+    <div class="ck-card">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><span class="ck-num">4</span><div class="ck-card-title">觀景台 Viewpoint</div></div>
+      <div class="ck-card-sub">📍 Krumlov 河灣全景最佳點</div>
+      <div class="ck-card-desc">沿城堡後方的花園向上走，可找到俯瞰整個小鎮 S 形河灣的觀景點，這是所有旅遊書上 CK 小鎮的招牌照片拍攝地點。<br><br>💡 <strong>黃金時間</strong>：早上 9–10 點，光線從正面照射小鎮，且遊客較少。</div>
+    </div>
+    <div class="ck-card">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><span class="ck-num">5</span><div class="ck-card-title">伏爾塔瓦河泛舟 Rafting</div></div>
+      <div class="ck-card-sub">📍 最特別的 CK 體驗</div>
+      <div class="ck-card-desc">從城堡下方出發，租橡皮艇或木筏沿伏爾塔瓦河順流而下，全程約 1–3 小時，可一邊欣賞城堡從水面上的視角。<br><br>💡 五月天氣舒適，非常適合！租艇費用約 300–600 CZK/人，業者在城堡下方有攤位，不需提前預訂。<strong>不過 5/1 行程時間緊，若時間允許才考慮。</strong></div>
+    </div>
+    <div class="ck-card">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><span class="ck-num">6</span><div class="ck-card-title">聖維塔教堂 St. Vitus Church</div></div>
+      <div class="ck-card-sub">📍 小鎮主廣場旁</div>
+      <div class="ck-card-desc">哥德式教堂建於 14–16 世紀，與布拉格的大聖維特大教堂同名但規模小得多，卻有種安靜的神聖感。入內免費，彩繪玻璃非常美麗。<br><br>教堂旁的墓地也有 500 年歷史，可以感受小鎮歷史的溫度。</div>
+      <a class="map-link" href="https://maps.google.com/?q=St+Vitus+Church+Český+Krumlov" target="_blank">📍 Google Maps</a>
+    </div>
+  </div>
+
+  <h3 style="font-size:16px;font-weight:700;color:var(--dark);margin:20px 0 12px;">🍽️ CK 小鎮必吃</h3>
+  <div class="tip-box">
+    <strong>Papa Living Restaurant</strong>（你已訂位 13:30）：捷克傳統料理，評價極佳。<br>
+    <strong>Hospoda Šatlava</strong>：地窖餐廳，石牆燭光氛圍，豬腳和烤肉絕對不能錯過，價格公道。<br>
+    <strong>Cikánská Jizba</strong>：吉普賽風格餐廳，有現場吉普賽音樂演奏，氣氛非常獨特。<br>
+    <strong>Nonna Gina</strong>：義式薄餅披薩，是當地人和遊客都愛去的餐廳，價格合理。<br>
+    <strong>Trdelník 煙囪卷</strong>：在主廣場的攤位買一個邊走邊吃，配熱可可最對味！
+  </div>
+
+  <h3 style="font-size:16px;font-weight:700;color:var(--dark);margin:20px 0 12px;">⚠️ 注意事項</h3>
+  <div class="info-card">
+    <div class="info-grid">
+      <div class="info-item"><strong>大行李禁止</strong>城區道路是鵝卵石，大行李箱極難拖行，只帶小背包！</div>
+      <div class="info-item"><strong>人潮時間</strong>旺季 10:00–15:00 最擠，早去早回。5 月初較舒適。</div>
+      <div class="info-item"><strong>換匯</strong>小鎮有 ATM，但匯率不佳。從布拉格帶足夠 CZK 現金。</div>
+      <div class="info-item"><strong>廁所</strong>主廣場旁有付費廁所，約 10 CZK。城堡內也有。</div>
+      <div class="info-item"><strong>鞋子</strong>鵝卵石路面多，穿舒適好走的鞋！</div>
+      <div class="info-item"><strong>城堡導覽</strong>劇院特別導覽需提前預約，一般城堡導覽現場買票即可。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FOOD MAP ====== -->
+<section id="sec-food" class="section">
+  <h2 class="section-title">🍽️ 美食地圖</h2>
+  <div class="food-filter">
+    <button class="food-tag-btn active" onclick="filterFood('all',event)">全部</button>
+    <button class="food-tag-btn" onclick="filterFood('prague',event)">🇨🇿 布拉格</button>
+    <button class="food-tag-btn" onclick="filterFood('ck',event)">🏰 CK 小鎮</button>
+    <button class="food-tag-btn" onclick="filterFood('krakow',event)">🇵🇱 克拉科夫</button>
+    <button class="food-tag-btn" onclick="filterFood('budapest',event)">🇭🇺 布達佩斯</button>
+    <button class="food-tag-btn" onclick="filterFood('vienna',event)">🇦🇹 維也納</button>
+    <button class="food-tag-btn" onclick="filterFood('booked',event)">✅ 已訂位</button>
+  </div>
+  <div class="food-grid" id="foodGrid">
+    <!-- PRAGUE -->
+    <div class="food-card" data-city="prague"><span class="food-city-badge badge-prague">🇨🇿 布拉格</span><div class="food-name">Lola Restaurant</div><div class="food-type">現代歐式 | 抵達當晚</div><div class="food-must">氣氛優雅，捷克現代料理，近住宿適合輕鬆首晚。</div><a class="map-link" href="https://maps.google.com/?q=Lola+Restaurant+Prague" target="_blank">📍 Google Maps</a></div>
+    <div class="food-card" data-city="prague" data-tag="booked"><span class="food-city-badge badge-prague">🇨🇿 布拉格</span><div class="food-name">Kuchyn（城堡旁）</div><div class="food-type">捷克傳統 | 城堡午餐 | 馬鈴薯泥必點！</div><div class="food-must">✨ <strong>導遊強推</strong>：去過 3 次都好吃，馬鈴薯泥入口即化，配烤豬肉絕配！城堡參觀後直接走過去。</div><a class="map-link" href="https://maps.google.com/?q=Kuchyn+Restaurant+Prague+Castle" target="_blank">📍 Google Maps</a></div>
+    <div class="food-card" data-city="prague"><span class="food-city-badge badge-prague">🇨🇿 布拉格</span><div class="food-name">Lokal（多家分店）</div><div class="food-type">捷克傳統酒館 | 生啤酒聖地</div><div class="food-must">🍺 必喝 Pilsner Urquell 生啤（捷克人的驕傲！），配烤豬腳 Vepřové koleno，桌子是木頭長桌，氣氛最道地。</div><a class="map-link" href="https://maps.google.com/?q=Lokal+Prague" target="_blank">📍 Google Maps</a></div>
+    <div class="food-card" data-city="prague"><span class="food-city-badge badge-prague">🇨🇿 布拉格</span><div class="food-name">VENUE（哈維爾市集旁）</div><div class="food-type">現代早午餐/輕食 | 高 CP 值</div><div class="food-must">Trip Advisor 評分 4.6，兩千多則評論。早午餐豐盛且平價，可坐窗邊看布拉格街景，有素食和無麩質選項。排隊熱門，早去或避開用餐尖峰。</div><a class="map-link" href="https://maps.google.com/?q=Venue+Prague+Market" target="_blank">📍 Google Maps</a></div>
+    <div class="food-card" data-city="prague"><span class="food-city-badge badge-prague">🇨🇿 布拉格</span><div class="food-name">捷克美食必嘗清單</div><div class="food-type">道地食物指南</div><div class="food-must">🥩 <strong>Svíčková</strong>：牛肉捲佐奶油醬和紅莓果醬（布拉格必吃！）<br>🍺 <strong>Svíčkové knedlíky</strong>：捷克麵包糰子，吸醬汁神器<br>🥨 <strong>Trdelník</strong>：廣場邊煙囪卷點心<br>🍲 <strong>Guláš</strong>：捷克燉牛肉湯（匈牙利 Goulash 的近親）</div></div>
+    <!-- CK -->
+    <div class="food-card" data-city="ck" data-tag="booked"><span class="food-city-badge badge-ck">🏰 CK 小鎮</span><div class="food-name">Papa Living Restaurant</div><div class="food-type">捷克傳統 | 13:30 已訂位</div><div class="food-must">✅ 已訂位！捷克南波希米亞傳統料理，口碑極佳。記得給小費約 10%。</div><a class="map-link" href="https://maps.google.com/?q=Papa+Living+Restaurant+Cesky+Krumlov" target="_blank">📍 Google Maps</a></div>
+    <div class="food-card" data-city="ck"><span class="food-city-badge badge-ck">🏰 CK 小鎮</span><div class="food-name">Hospoda Šatlava</div><div class="food-type">地窖酒館 | 石牆燭光氛圍</div><div class="food-must">🍖 <strong>導遊推薦</strong>：在 500 年地窖裡用餐，烤肉和豬腳是招牌，有時有現場音樂，提前訂位更保險。</div><a class="map-link" href="https://maps.google.com/?q=Hospoda+Šatlava+Český+Krumlov" target="_blank">📍 Google Maps</a></div>
+    <!-- KRAKOW -->
+    <div class="food-card" data-city="krakow"><span class="food-city-badge badge-krakow">🇵🇱 克拉科夫</span><div class="food-name">波蘭料理必嘗清單</div><div class="food-type">道地食物指南</div><div class="food-must">🥟 <strong>Pierogi</strong>：波蘭水餃，口味有馬鈴薯起司、肉餡、藍莓，必吃！<br>🥣 <strong>Żurek</strong>：黑麥酸湯，裡面有水煮蛋和白香腸，是波蘭最代表性湯品<br>🥩 <strong>Bigos</strong>：酸白菜燉肉，波蘭獵人燉菜<br>🍰 <strong>Sernik</strong>：波蘭起司蛋糕，口感比紐約起司蛋糕更綿密</div></div>
+    <div class="food-card" data-city="krakow"><span class="food-city-badge badge-krakow">🇵🇱 克拉科夫</span><div class="food-name">Pierogi Ruskie（廣場周邊）</div><div class="food-type">市場小攤 | 街頭波蘭水餃</div><div class="food-must">主廣場周邊有多家 Pierogi 專賣小館，點招牌 Ruskie（馬鈴薯起司）和 z mięsem（肉餡），一盤約 15–25 PLN，超平價。加炒洋蔥和酸奶更道地。</div><a class="map-link" href="https://maps.google.com/?q=Pierogi+Krakow+Old+Town" target="_blank">📍 Google Maps</a></div>
+    <!-- BUDAPEST -->
+    <div class="food-card" data-city="budapest" data-tag="booked"><span class="food-city-badge badge-budapest">🇭🇺 布達佩斯</span><div class="food-name">Trattoria Pomo D'Oro</div><div class="food-type">義式料理 | 5/7 18:30 已訂</div><div class="food-must">✅ 已訂！評價非常高，是在地人也愛去的義大利餐廳，不用花大錢吃得很滿足。</div><a class="map-link" href="https://maps.google.com/?q=Trattoria+Pomo+d'Oro+Budapest" target="_blank">📍 Google Maps</a></div>
+    <div class="food-card" data-city="budapest"><span class="food-city-badge badge-budapest">🇭🇺 布達佩斯</span><div class="food-name">匈牙利美食必嘗清單</div><div class="food-type">道地食物指南</div><div class="food-must">🥩 <strong>Gulyás</strong>（燉牛肉湯）：辣椒粉燉牛肉，是整個匈牙利的靈魂！比捷克版更辣更濃<br>🦆 <strong>鵝肝 Foie Gras</strong>：匈牙利鵝肝世界聞名，在中央市場可買鵝肝醬帶回台灣<br>🥐 <strong>Kürtőskalács</strong>（煙囪卷）：匈牙利原版（捷克是仿的）<br>🍷 <strong>Tokaji 貴腐酒</strong>：匈牙利最頂級甜白葡萄酒，「葡萄酒之王」，路易十四最愛<br>🥞 <strong>Lángos</strong>：油炸麵團配酸奶油和起司，中央市場必吃</div></div>
+    <div class="food-card" data-city="budapest"><span class="food-city-badge badge-budapest">🇭🇺 布達佩斯</span><div class="food-name">Gundel Café Patisserie</div><div class="food-type">百年甜點咖啡廳 | 英雄廣場旁 | 11:30 開門</div><div class="food-must">🍰 <strong>必點</strong>：Gundel Palacsinta（君達薄餅，核桃奶油醬配巧克力淋醬），是布達佩斯最著名的甜點，1894 年創立。搭配熱可可完美。</div><a class="map-link" href="https://maps.google.com/?q=Gundel+Restaurant+Budapest" target="_blank">📍 Google Maps</a></div>
+    <div class="food-card" data-city="budapest"><span class="food-city-badge badge-budapest">🇭🇺 布達佩斯</span><div class="food-name">紐約咖啡館 New York Café</div><div class="food-type">世界最美咖啡館 | 下午茶</div><div class="food-must">☕ <strong>必喝</strong>：New York Coffee（特調咖啡），配 Dobos Torte（多博仕蛋糕，七層海綿蛋糕配焦糖脆片）。光是坐在金碧輝煌的大廳裡拍照就值了，點最便宜的咖啡也能享受氛圍。</div><a class="map-link" href="https://maps.google.com/?q=New+York+Cafe+Budapest" target="_blank">📍 Google Maps</a></div>
+    <div class="food-card" data-city="budapest"><span class="food-city-badge badge-budapest">🇭🇺 布達佩斯</span><div class="food-name">MANU+（中央市場旁）</div><div class="food-type">義式薄餅 | 平價高 CP 值</div><div class="food-must">🍕 外觀超像藥局容易錯過！義式披薩在布達佩斯物超所值，最便宜約 7.5 歐，評價極高。下午也開，不怕排隊。</div><a class="map-link" href="https://maps.google.com/?q=MANU+Budapest" target="_blank">📍 Google Maps</a></div>
+    <div class="food-card" data-city="budapest"><span class="food-city-badge badge-budapest">🇭🇺 布達佩斯</span><div class="food-name">中央市場伴手禮採購</div><div class="food-type">購物清單 | 5/9 早上</div><div class="food-must">🛒 <strong>買這些回台灣</strong>：<br>• 匈牙利紅椒粉（Paprika）各等級<br>• Tokaji 貴腐酒（250ml 小瓶裝方便帶）<br>• 鵝肝醬罐頭（真空包裝可帶上飛機）<br>• 手工刺繡桌布（二樓）<br>• 匈牙利燉牛肉即溶包（含食譜）</div><a class="map-link" href="https://maps.google.com/?q=Great+Market+Hall+Budapest" target="_blank">📍 Google Maps</a></div>
+    <!-- VIENNA -->
+    <div class="food-card" data-city="vienna"><span class="food-city-badge badge-vienna">🇦🇹 維也納</span><div class="food-name">維也納美食必嘗清單</div><div class="food-type">道地食物指南</div><div class="food-must">🥩 <strong>Wiener Schnitzel</strong>：維也納炸豬排/牛排，要用奶油炸的才正宗<br>🥘 <strong>Tafelspitz</strong>：水煮牛肉配蘋果山葵醬，皇帝法蘭茲·約瑟夫最愛<br>🍰 <strong>Sachertorte</strong>：薩赫巧克力蛋糕，去薩赫飯店或 Demel 都是正宗<br>🥐 <strong>Apfelstrudel</strong>：蘋果捲，配一球香草冰淇淋或打發鮮奶油<br>☕ <strong>Melange</strong>：維也納式咖啡，半咖啡半牛奶泡沫</div></div>
+    <div class="food-card" data-city="vienna"><span class="food-city-badge badge-vienna">🇦🇹 維也納</span><div class="food-name">Demel 皇家甜點</div><div class="food-type">1786 年皇家御用 | 格拉本旁</div><div class="food-must">👑 <strong>必點</strong>：Apfelstrudel（現烤蘋果捲）、Eduard Sachertorte（Demel 版薩赫蛋糕）。玻璃廚房可看到甜點師現場製作。提早排隊，位置有限但值得。</div><a class="map-link" href="https://maps.google.com/?q=Demel+Vienna" target="_blank">📍 Google Maps</a></div>
+    <div class="food-card" data-city="vienna"><span class="food-city-badge badge-vienna">🇦🇹 維也納</span><div class="food-name">Salm Bräu</div><div class="food-type">精釀啤酒餐廳 | 美景宮旁</div><div class="food-must">🍺 自家釀造的新鮮啤酒，Wiener Schnitzel 是 Vienna 最道地版本，麵包屑炸的恰到好處。坐在拱形地窖，氣氛很好，是在地人愛去的飯後聚餐地點。</div><a class="map-link" href="https://maps.google.com/?q=Salm+Brau+Vienna" target="_blank">📍 Google Maps</a></div>
+    <div class="food-card" data-city="vienna"><span class="food-city-badge badge-vienna">🇦🇹 維也納</span><div class="food-name">Café Central</div><div class="food-type">百年咖啡館 | 文人聚集地</div><div class="food-must">☕ 1876 年開業，曾是弗洛伊德、托洛茨基常去的地方。天花板挑高的拱廊，有鋼琴現場演奏。早餐或午後咖啡是最棒的選擇，來一份 Melange 加維也納傳統早餐盤。</div><a class="map-link" href="https://maps.google.com/?q=Café+Central+Vienna" target="_blank">📍 Google Maps</a></div>
+  </div>
+  <div class="tip-box" style="margin-top:16px;"><strong>💰 各城市小費文化</strong>：🇨🇿 捷克 約 10%｜🇵🇱 波蘭 約 10%｜🇭🇺 匈牙利 直接告知整數金額（沒有 1 元硬幣）｜🇦🇹 奧地利 約 5–10%</div>
+</section>
+
+<!-- ====== CURRENCY ====== -->
+<section id="sec-currency" class="section">
+  <h2 class="section-title">💱 匯率換算工具</h2>
+  <div class="currency-wrap">
+    <p style="font-size:14px;color:var(--muted);margin:0 0 12px;">輸入當地貨幣金額，即時換算成新台幣。</p>
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+      <button onclick="fetchRates()" id="refresh-btn" style="padding:8px 20px;background:var(--gold);border:none;border-radius:8px;font-size:13px;font-weight:700;color:var(--dark);cursor:pointer;">🔄 更新即時匯率</button>
+      <span id="rate-status" style="font-size:12px;color:var(--muted);">點擊更新取得最新匯率</span>
+    </div>
+    <div class="currency-grid" id="currency-grid"></div>
+    <div class="rate-note">⚠️ 匯率僅供參考，實際換匯以當地兌換點報價為準。</div>
+  </div>
+  <div class="info-card">
+    <h3>💡 各城市換匯攻略</h3>
+    <div class="info-grid">
+      <div class="info-item"><strong>🇨🇿 布拉格 CZK</strong>Capital Exchange（慕夏旁）或 Exchange（天文鐘旁），最低換 50 歐，避免機場。</div>
+      <div class="info-item"><strong>🇵🇱 克拉科夫 PLN</strong>市區 Kantor 換匯所，匯率優於銀行，刷卡也很普遍。</div>
+      <div class="info-item"><strong>🇭🇺 布達佩斯 HUF</strong>Zena Change（magic shop 旁）。<strong>千萬不要在機場換！</strong>刷卡選 HUF 結帳。</div>
+      <div class="info-item"><strong>🇦🇹 維也納 EUR</strong>直接用歐元。機場辦退稅（Global Blue / Premier Tax Free）。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== EXPENSE TRACKER ====== -->
+<section id="sec-expense" class="section">
+  <h2 class="section-title">💰 旅行記帳工具</h2>
+  <div class="expense-wrap">
+    <h3 style="font-size:15px;font-weight:700;color:var(--dark);margin:0 0 12px;">新增支出</h3>
+    <div class="expense-input-row">
+      <div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">日期</div>
+        <input class="exp-input" type="date" id="exp-date">
+      </div>
+      <div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">項目說明</div>
+        <input class="exp-input" type="text" id="exp-desc" placeholder="例：薩切尼溫泉">
+      </div>
+      <div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">金額</div>
+        <input class="exp-input" type="number" id="exp-amount" placeholder="0" min="0" step="any">
+      </div>
+      <div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">貨幣</div>
+        <select class="exp-select" id="exp-currency">
+          <option value="TWD">NT$ 台幣</option>
+          <option value="EUR">€ 歐元</option>
+          <option value="CZK">CZK 克朗</option>
+          <option value="PLN">PLN 茲羅提</option>
+          <option value="HUF">HUF 福林</option>
+        </select>
+      </div>
+      <div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">類別</div>
+        <select class="exp-select" id="exp-cat">
+          <option value="food">🍽️ 餐飲</option>
+          <option value="transport">🚌 交通</option>
+          <option value="ticket">🎟️ 門票</option>
+          <option value="shop">🛍️ 購物</option>
+          <option value="hotel">🏨 住宿</option>
+          <option value="other">📌 其他</option>
+        </select>
+      </div>
+      <div style="align-self:end;">
+        <button class="exp-add-btn" onclick="addExpense()">➕ 新增</button>
+      </div>
+    </div>
+    <div class="exp-summary" id="exp-summary"></div>
+  </div>
+  <div style="background:white;border:1px solid var(--border);border-radius:12px;padding:20px;overflow-x:auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+      <h3 style="font-size:15px;font-weight:700;color:var(--dark);margin:0;">支出明細</h3>
+      <button onclick="clearExpenses()" style="padding:6px 14px;background:none;border:1px solid #ccc;border-radius:8px;font-size:12px;cursor:pointer;color:var(--muted);">🗑️ 清除全部</button>
+    </div>
+    <table class="expense-list" id="expense-table">
+      <thead><tr><th>日期</th><th>項目</th><th>類別</th><th>原幣</th><th>台幣</th><th></th></tr></thead>
+      <tbody id="expense-tbody"></tbody>
+    </table>
+    <div id="exp-empty" style="text-align:center;color:#bbb;padding:24px;font-size:13px;">尚無支出記錄，點擊上方「新增」開始記帳 💸</div>
+  </div>
+  <div class="chart-wrap" style="margin-top:20px;"><canvas id="expenseChart" height="130"></canvas></div>
+</section>
+
+<!-- ====== TRANSPORT ====== -->
+<section id="sec-transport" class="section">
+  <h2 class="section-title">交通與住宿</h2>
+  <h3 style="font-size:16px;font-weight:700;color:var(--dark);margin:0 0 12px;">🚌 城市間交通</h3>
+  <div class="transport-item"><div class="transport-icon">🚌</div><div class="transport-info"><div class="route">布拉格 → 克拉科夫</div><div class="detail">RegioJet 21:48 → 03:47 | Masarykovo nádraží</div></div><div class="transport-price">113.4 €（兩人）</div><span class="transport-status status-booked">✅ 已訂</span></div>
+  <div class="transport-item"><div class="transport-icon">🚌</div><div class="transport-info"><div class="route">克拉科夫 → 布達佩斯</div><div class="detail">Flixbus 23:45 → 06:05 | 隔日早晨</div></div><div class="transport-price">~900 TWD/人</div><span class="transport-status status-booked">✅ 已訂</span></div>
+  <div class="transport-item"><div class="transport-icon">🚆</div><div class="transport-info"><div class="route">布達佩斯 → 維也納</div><div class="detail">RegioJet 11:58 → 14:32 | 2.5 小時</div></div><div class="transport-price">已訂</div><span class="transport-status status-booked">✅ 已訂</span></div>
+  <div class="transport-item"><div class="transport-icon">🚆</div><div class="transport-info"><div class="route">維也納 → 機場</div><div class="detail">ÖBB Railjet 約 15 分鐘 | 機場巴士 25 分鐘</div></div><div class="transport-price">~€4–12</div><span class="transport-status status-plan">📋 待買</span></div>
+  <div class="info-card" style="margin-top:20px;"><h3>🇨🇿 布拉格</h3><div class="info-grid"><div class="info-item"><strong>機場→市區</strong>無軌電車 59 號（119 CZK）+ 地鐵 A 線</div><div class="info-item"><strong>行李票</strong>46+23 CZK（2件必買！）</div><div class="info-item"><strong>Visitor Pass 不買</strong>3817（48hrs）太貴，單次划算</div></div></div>
+  <div class="info-card"><h3>🇵🇱 克拉科夫</h3><div class="info-grid"><div class="info-item"><strong>計時票種類</strong>單次 20分 / 60分 / 90分 / 24小時 / 48小時 / 72小時（Zone 1 含全市區）</div><div class="info-item"><strong>App 買票</strong>Jakdojade（即時路線查詢＋買票）</div><div class="info-item"><strong>實體票</strong>上車後打卡驗票，忘記可罰款</div><div class="info-item"><strong>Zone 1</strong>市區全涵蓋，鹽礦 Zone 2</div><div class="info-item"><strong>電動滑板車 / 單車</strong>掃 QR Code 即可借，Lime / Bolt / Nextbike 都有，短程代步超方便</div></div></div>
+  <div class="info-card"><h3>🇭🇺 布達佩斯</h3><div class="info-grid"><div class="info-item"><strong>布達佩斯卡</strong>72hr 交通全包</div><div class="info-item"><strong>廁所</strong>地鐵站無廁所，出門先上</div><div class="info-item"><strong>2 號電車</strong>沿多瑙河，景觀最美</div></div></div>
+  <div class="info-card"><h3>🇦🇹 維也納</h3><div class="info-grid"><div class="info-item"><strong>機場交通</strong>OBB Railjet Wien Hbf → 機場約 15 分鐘</div><div class="info-item"><strong>住宿</strong>Leonardo Hotel Vienna Hbf（4,148 TWD 含早餐，就在中央車站旁！）</div><div class="info-item"><strong>主要地鐵</strong>U1/U4 可到大多景點</div><div class="info-item"><strong>✈️ 5/11 15:35 起飛</strong>建議 12:30 搭 OBB Railjet，13:00 前到機場</div></div></div>
+  <div class="chart-wrap" style="margin-top:20px;"><canvas id="transportChart" height="100"></canvas></div>
+</section>
+
+<!-- ====== PREP ====== -->
+<section id="sec-prep" class="section">
+  <h2 class="section-title">行前準備</h2>
+  <div class="tip-box"><strong>📋 重要提醒</strong>：💳 布達佩斯刷卡很普遍，選 HUF 結帳匯率較好｜💧 自來水可飲用｜🛍️ 超市不提供塑膠袋，自備購物袋｜📞 駐匈台北辦：36-30-9641546｜🌐 KKday 買歐洲 eSIM</div>
+  <div class="pack-grid">
+    <div class="pack-card"><h3>📱 電子類</h3>
+      <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>歐規轉接頭（Type C/F）</div>
+      <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>行動電源</div>
+      <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>KKday 歐洲 eSIM</div>
+      <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>AirTag（行李追蹤）</div>
+      <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>耳機 + 充電線</div>
+    </div>
+    <div class="pack-card"><h3>👙 衣物類</h3>
+      <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>泳衣（薩切尼溫泉）</div>
+      <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>毛巾（溫泉）</div>
+      <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>拖鞋（溫泉）</div>
+      <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>綁腿 / 壓縮褲</div>
+      <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>舒適好走鞋（鵝卵石路！）</div>
+      <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>薄外套（天氣多變）</div>
+    </div>
+    <div class="pack-card"><h3>💊 藥品衛生</h3>
+      <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>衛生棉 / 生理用品</div>
+      <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>腸胃藥 / 止痛藥</div>
+      <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>感冒藥</div>
+      <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>OK 繃 / 防磨腳貼</div>
+      <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>防曬乳</div>
+    </div>
+    <div class="pack-card"><h3>📄 證件金融</h3>
+      <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>護照（有效期 6 個月+）</div>
+      <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>信用卡（Visa/Master）</div>
+      <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>備用現金（歐元/各國幣）</div>
+      <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>所有訂票確認信截圖</div>
+      <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>旅遊保險</div>
+    </div>
+  </div>
+  <h3 style="font-size:16px;font-weight:700;color:var(--dark);margin:24px 0 12px;">🎟️ 已訂票確認</h3>
+  <div class="info-card">
+    <div style="display:grid;gap:8px;">
+      <div style="display:flex;gap:12px;padding:10px;background:#f0fff4;border-radius:8px;font-size:13px;"><span>✅</span><div><strong>RegioJet 布拉格→克拉科夫</strong> | 21:48，113.4 € 兩人</div></div>
+      <div style="display:flex;gap:12px;padding:10px;background:#f0fff4;border-radius:8px;font-size:13px;"><span>✅</span><div><strong>Flixbus 克拉科夫→布達佩斯</strong> | 23:45，06:05 抵達</div></div>
+      <div style="display:flex;gap:12px;padding:10px;background:#f0fff4;border-radius:8px;font-size:13px;"><span>✅</span><div><strong>RegioJet 布達佩斯→維也納</strong> | 11:58，14:32 抵達</div></div>
+      <div style="display:flex;gap:12px;padding:10px;background:#f0fff4;border-radius:8px;font-size:13px;"><span>✅</span><div><strong>Wieliczka 鹽礦</strong> | 16:15（2762 TWD）</div></div>
+      <div style="display:flex;gap:12px;padding:10px;background:#f0fff4;border-radius:8px;font-size:13px;"><span>✅</span><div><strong>奧斯威辛集中營</strong> | 已訂，帶護照</div></div>
+      <div style="display:flex;gap:12px;padding:10px;background:#f0fff4;border-radius:8px;font-size:13px;"><span>✅</span><div><strong>多瑙河夜間遊船</strong> | 5/7 21:20</div></div>
+      <div style="display:flex;gap:12px;padding:10px;background:#f0fff4;border-radius:8px;font-size:13px;"><span>✅</span><div><strong>岩石醫院</strong> | 5/8 12:00，號碼 1792</div></div>
+      <div style="display:flex;gap:12px;padding:10px;background:#fff8e0;border-radius:8px;font-size:13px;"><span>⚠️</span><div><strong>Trattoria Pomo D'Oro</strong> | 5/7 18:30 — 確認訂位</div></div>
+      <div style="display:flex;gap:12px;padding:10px;background:#fff8e0;border-radius:8px;font-size:13px;"><span>🎭</span><div><strong>維也納歌劇院 5/10 晚場</strong> — 請至 wiener-staatsoper.at 確認節目並訂票（立位票 €3–10，正式票 €15–300+）</div></div>
+      <div style="display:flex;gap:12px;padding:10px;background:linear-gradient(135deg,#1a1a2e,#16213e);border-radius:8px;font-size:13px;color:white;"><span>✈️</span><div><strong style="color:var(--gold-light);">航班更新：5/11（一）15:35 維也納起飛 → 5/12（二）16:10 台北</strong><br><span style="color:#aaa;">建議 12:30 從 Leonardo Hotel 步行到 Wien Hbf 搭 OBB Railjet，13:00 前到機場</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== SOS SECTION ====== -->
+<section id="sec-sos" class="section">
+  <h2 class="section-title">🆘 緊急應變指南 — 媽媽安心包</h2>
+
+  <div style="background:linear-gradient(135deg,#1a1a2e,#16213e);border-radius:16px;padding:20px;margin-bottom:20px;border:2px solid #c9a84c;">
+    <div style="color:var(--gold-light);font-size:13px;font-weight:700;letter-spacing:.08em;margin-bottom:14px;">📞 最重要的電話號碼 — 存進手機！</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;">
+      <div style="background:rgba(255,255,255,.06);border-radius:10px;padding:12px;"><div style="font-size:10px;color:#aaa;margin-bottom:4px;">🌍 歐洲統一緊急號碼（全四國）</div><div style="font-size:26px;font-weight:700;color:#f0a030;">112</div><div style="font-size:11px;color:#888;">火災 / 警察 / 救護車，英文可用</div></div>
+      <div style="background:rgba(201,168,76,.15);border-radius:10px;padding:12px;border:1px solid rgba(201,168,76,.4);"><div style="font-size:10px;color:#aaa;margin-bottom:4px;">🇹🇼 駐匈牙利台北辦事處（布達佩斯）</div><div style="font-size:18px;font-weight:700;color:var(--gold);">+36-30-964-1546</div><div style="font-size:11px;color:#888;">護照遺失 / 急難救助</div></div>
+      <div style="background:rgba(201,168,76,.15);border-radius:10px;padding:12px;border:1px solid rgba(201,168,76,.4);"><div style="font-size:10px;color:#aaa;margin-bottom:4px;">🇹🇼 駐捷克台北辦事處（布拉格）</div><div style="font-size:18px;font-weight:700;color:var(--gold);">+420-257-532-375</div><div style="font-size:11px;color:#888;">護照遺失 / 急難救助</div></div>
+      <div style="background:rgba(201,168,76,.15);border-radius:10px;padding:12px;border:1px solid rgba(201,168,76,.4);"><div style="font-size:10px;color:#aaa;margin-bottom:4px;">🇹🇼 駐波蘭台北辦事處（華沙）</div><div style="font-size:18px;font-weight:700;color:var(--gold);">+48-22-213-0805</div><div style="font-size:11px;color:#888;">護照遺失 / 急難救助</div></div>
+      <div style="background:rgba(201,168,76,.15);border-radius:10px;padding:12px;border:1px solid rgba(201,168,76,.4);"><div style="font-size:10px;color:#aaa;margin-bottom:4px;">🇹🇼 駐奧地利台北辦事處（維也納）</div><div style="font-size:18px;font-weight:700;color:var(--gold);">+43-1-212-4720</div><div style="font-size:11px;color:#888;">護照遺失 / 急難救助</div></div>
+      <div style="background:rgba(255,255,255,.06);border-radius:10px;padding:12px;"><div style="font-size:10px;color:#aaa;margin-bottom:4px;">🏥 各國救護車直撥</div><div style="font-size:15px;font-weight:700;color:#4a9eff;line-height:1.8;">🇨🇿 155　🇵🇱 999<br>🇭🇺 104　🇦🇹 144</div></div>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <h3>🏨 住宿完整資訊（出發前截圖存相簿！）</h3>
+    <div style="display:grid;gap:10px;">
+      <div style="background:#f8f6f0;border-radius:10px;padding:14px;border-left:4px solid #f0a030;">
+        <div style="font-weight:700;font-size:14px;color:var(--dark);">🇨🇿 布拉格 Airbnb — NT$ 8,564</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:6px;line-height:1.8;">
+          入住：4/30 下午 ／ 退房：5/3 早上出發夜車前<br>
+          ⚠️ <strong>行前確認</strong>：Airbnb App 查看 check-in 說明（密碼鎖？迎賓接待？幾點可入住？）<br>
+          ⚠️ 提前截圖「門牌地址 + 進門密碼」存手機相簿（離線也能看）<br>
+          ⚠️ 夜車出發前需退房或寄放行李（提前聯繫房東確認）
+        </div>
+      </div>
+      <div style="background:#f8f6f0;border-radius:10px;padding:14px;border-left:4px solid #3080e0;">
+        <div style="font-weight:700;font-size:14px;color:var(--dark);">🇵🇱 克拉科夫 Househost Apartment — NT$ 9,505</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:6px;line-height:1.8;">
+          入住：5/4 清晨（夜車 03:47 抵達）<br>
+          ⚠️ <strong>行前確認</strong>：聯繫房東說明清晨到達，詢問能否 early check-in 或至少放行李<br>
+          ⚠️ 若無法提早入住：克拉科夫中央火車站有付費行李寄存，先去老城區玩再回來取行李<br>
+          ⚠️ 截圖地址 + 進門說明存手機
+        </div>
+      </div>
+      <div style="background:#f8f6f0;border-radius:10px;padding:14px;border-left:4px solid #30a050;">
+        <div style="font-weight:700;font-size:14px;color:var(--dark);">🇭🇺 布達佩斯 Nora Airbnb — NT$ 7,063</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:6px;line-height:1.8;">
+          入住：5/7 清晨（Flixbus 06:05 抵達）<br>
+          ⚠️ <strong>行前確認</strong>：聯繫 Nora 說明清晨到達，確認行李寄放方式<br>
+          ⚠️ 備用：布達佩斯 Keleti 火車站有付費行李寄存（先去溫泉，下午再正式 check-in）<br>
+          ⚠️ 截圖地址 + 進門說明存手機
+        </div>
+      </div>
+      <div style="background:#f8f6f0;border-radius:10px;padding:14px;border-left:4px solid #9040c0;">
+        <div style="font-weight:700;font-size:14px;color:var(--dark);">🇦🇹 維也納 Leonardo Hotel Vienna Hbf — NT$ 4,148 含早餐</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:6px;line-height:1.8;">
+          入住：5/10 下午（RegioJet 14:32 抵達）<br>
+          ✅ 正式飯店，24 小時前台，check-in 最輕鬆！<br>
+          ✅ 就在 Wien Hbf 中央車站旁步行 5 分鐘<br>
+          ✅ 5/11 退房後直接走到車站搭 OBB Railjet 去機場<br>
+          ✅ 含早餐 Buffet，5/11 起飛日可吃飽再出發
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <h3>🚆 每段交通超詳細說明</h3>
+    <div style="display:grid;gap:10px;">
+      <details style="background:#eef6ff;border-radius:10px;padding:14px;cursor:pointer;">
+        <summary style="font-weight:700;font-size:13px;color:#1a5a9a;">✈️ 抵達布拉格機場 → 市區 Airbnb（4/30 約 13:30）</summary>
+        <div style="font-size:12px;color:var(--text);line-height:1.9;margin-top:10px;">
+          <strong>Step 1</strong>：第二航廈走 A 出口 / 第一航廈走 E 或 C 出口，出來找 PID 黃色售票機<br>
+          <strong>Step 2</strong>：買 <strong>大行李票 2 張</strong>（46 CZK + 23 CZK）+ <strong>90 分鐘票 2 張</strong>（40 CZK/張）<br>
+          <strong>Step 3</strong>：找站牌搭 <strong>無軌電車 119 號</strong>（注意：不是公車，是無軌電車 Trolejbus）到終點 <strong>Nádraží Veleslavín</strong><br>
+          <strong>Step 4</strong>：進地鐵站搭 <strong>A 線（綠線）</strong>方向 Depo Hostivař，到 <strong>Muzeum</strong> 站<br>
+          <strong>Step 5</strong>：在 Muzeum 轉 <strong>C 線（紅線）</strong>方向 Háje，下一站 <strong>I.P. Pavlova</strong> 即 Airbnb 附近<br>
+          💡 全程約 50–60 分鐘。90 分鐘票含全程，不需另外補票。<br>
+          💡 上車前記得在票上按壓打印（黃色打票機），否則算逃票
+        </div>
+      </details>
+      <details style="background:#eef6ff;border-radius:10px;padding:14px;cursor:pointer;">
+        <summary style="font-weight:700;font-size:13px;color:#1a5a9a;">🚌 布拉格 → 克拉科夫 RegioJet 夜車（5/3 晚）</summary>
+        <div style="font-size:12px;color:var(--text);line-height:1.9;margin-top:10px;">
+          出發站：<strong>Praha Florenc 長途巴士站</strong>（用 Google Maps 搜尋 "Praha Florenc"，搭地鐵 B/C 線到 Florenc 站）<br>
+          出發：<strong>21:48</strong>，建議 <strong>21:00 前到站</strong><br>
+          抵達克拉科夫：<strong>03:47</strong>（5/4）<br>
+          ✅ 已購票。在 RegioJet App 開啟 e-ticket，或截圖備用<br>
+          💡 夜車上：護照和錢包貼身放（腰包或前背包），大行李放頭頂行李架建議上旅遊鎖<br>
+          💡 車上通常有 USB 充電孔，可邊充電邊睡
+        </div>
+      </details>
+      <details style="background:#eef6ff;border-radius:10px;padding:14px;cursor:pointer;">
+        <summary style="font-weight:700;font-size:13px;color:#1a5a9a;">🚌 克拉科夫 → 布達佩斯 Flixbus 夜車（5/6 深夜）</summary>
+        <div style="font-size:12px;color:var(--text);line-height:1.9;margin-top:10px;">
+          出發：<strong>23:45</strong>，建議 <strong>23:00 前到站</strong><br>
+          出發站：用 Flixbus App 確認確切地點（通常在 Bosacka 街 Kraków MDA 站）<br>
+          抵達布達佩斯：<strong>06:05</strong>（5/7）<br>
+          抵達站：<strong>Budapest Népliget</strong> 巴士站（搭地鐵 M3 藍線進市區）<br>
+          ✅ 已購票。Flixbus App 開啟 e-ticket<br>
+          💡 夜晚戶外候車站較冷，帶薄外套
+        </div>
+      </details>
+      <details style="background:#eef6ff;border-radius:10px;padding:14px;cursor:pointer;">
+        <summary style="font-weight:700;font-size:13px;color:#1a5a9a;">🚆 布達佩斯 → 維也納 RegioJet（5/10）</summary>
+        <div style="font-size:12px;color:var(--text);line-height:1.9;margin-top:10px;">
+          出發站：<strong>Budapest Keleti 火車站</strong>（東站，地鐵 M2 紅線 Keleti 站）<br>
+          出發：<strong>11:58</strong>，建議 <strong>11:20 前到站</strong><br>
+          抵達維也納 <strong>Wien Hbf</strong>：14:32<br>
+          ✅ 已購票。RegioJet App 開啟 e-ticket<br>
+          💡 <strong>注意！</strong>最美麥當勞在 Nyugati pu（西站），Keleti 和 Nyugati 是不同車站，距離約 2 個地鐵站。若要去最美麥當勞，建議早上先去（M2→M3 換乘），拍完再回 Keleti 搭車，時間要算好<br>
+          💡 抵達 Wien Hbf 後，步行 5 分鐘到 Leonardo Hotel（不需搭車）
+        </div>
+      </details>
+      <details style="background:#eef6ff;border-radius:10px;padding:14px;cursor:pointer;">
+        <summary style="font-weight:700;font-size:13px;color:#1a5a9a;">🚆 維也納 Wien Hbf → 機場（5/11 約 12:30）</summary>
+        <div style="font-size:12px;color:var(--text);line-height:1.9;margin-top:10px;">
+          搭 <strong>OBB Railjet 或 S-Bahn S7</strong>，在 Wien Hbf 月台出發<br>
+          往 <strong>Flughafen Wien（維也納機場）</strong>方向，車程 <strong>15–16 分鐘</strong><br>
+          票價約 €4.20，月台機器購票（不需預訂）<br>
+          15:35 起飛 → 建議 <strong>12:30 搭車</strong>，13:00 前到機場<br>
+          機場流程：退稅 → check-in → 安檢 → 逛免稅店 → 登機<br>
+          💡 Leonardo Hotel 就在 Wien Hbf 旁，退房後拖行李走 5 分鐘直接搭車，非常輕鬆！
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <h3>🚨 突發狀況應對手冊（冷靜！都能解決）</h3>
+    <div style="display:grid;gap:8px;">
+      <details style="background:#fff5f5;border:1px solid #ffcccc;border-radius:10px;padding:14px;">
+        <summary style="font-weight:700;font-size:13px;color:#a00000;cursor:pointer;">🪪 護照遺失或被盜</summary>
+        <div style="font-size:12px;color:var(--text);line-height:1.9;margin-top:10px;">
+          ① 立刻撥打 <strong>當地台灣辦事處</strong>（號碼見上方）<br>
+          ② 前往最近警察局報案，取得 <strong>Police Report</strong>（申請補發護照必要）<br>
+          ③ 辦事處協助申請<strong>緊急旅行文件</strong>，通常 1–3 個工作天<br>
+          ④ 事前準備：<strong>護照照片頁彩色影本 ×2</strong> 放行李中（和護照分開放）<br>
+          ✅ 出發前把護照照片頁存入 Google Photos 雲端相簿
+        </div>
+      </details>
+      <details style="background:#fff5f5;border:1px solid #ffcccc;border-radius:10px;padding:14px;">
+        <summary style="font-weight:700;font-size:13px;color:#a00000;cursor:pointer;">🤒 突然生病或受傷（媽媽特別注意）</summary>
+        <div style="font-size:12px;color:var(--text);line-height:1.9;margin-top:10px;">
+          輕症（感冒、腸胃）：用備藥 + 多休息，補充水分<br>
+          重症（高燒、骨折、胸痛）：立刻撥 <strong>112</strong>，說 "I need an ambulance"<br>
+          ✅ 旅遊醫療保險單隨身帶，看診前出示<br>
+          ✅ 媽媽慢性病藥多帶 1 週份量，並記下中文藥名對照<br>
+          💡 Google 翻譯「相機掃描」可即時翻譯外文藥盒說明
+        </div>
+      </details>
+      <details style="background:#fff5f5;border:1px solid #ffcccc;border-radius:10px;padding:14px;">
+        <summary style="font-weight:700;font-size:13px;color:#a00000;cursor:pointer;">📵 手機沒電或沒網路</summary>
+        <div style="font-size:12px;color:var(--text);line-height:1.9;margin-top:10px;">
+          ① 行動電源（10000mAh 以上）隨時充著<br>
+          ② Google Maps 離線地圖事先下載（無網路也能用）<br>
+          ③ 住宿地址、訂票截圖存相簿（無網路也看得到）<br>
+          ④ 走進咖啡廳或超市（Tesco/Billa/Spar）連 WiFi<br>
+          ⑤ 各城市遊客中心免費 WiFi + 可問路
+        </div>
+      </details>
+      <details style="background:#fff5f5;border:1px solid #ffcccc;border-radius:10px;padding:14px;">
+        <summary style="font-weight:700;font-size:13px;color:#a00000;cursor:pointer;">🚌 趕不上夜車 / 班車</summary>
+        <div style="font-size:12px;color:var(--text);line-height:1.9;margin-top:10px;">
+          ① RegioJet / Flixbus App 可改票（出發前 30 分鐘前，費用約 €2–5）<br>
+          ② 最壞情況：現場買新票（通常不貴）<br>
+          ③ 若需臨時住宿：Google Hotels 搜尋 Ibis / Holiday Inn Express（中歐各城市都有）<br>
+          💡 不要慌！先找地方坐下來，喝杯咖啡，再慢慢解決
+        </div>
+      </details>
+      <details style="background:#fff5f5;border:1px solid #ffcccc;border-radius:10px;padding:14px;">
+        <summary style="font-weight:700;font-size:13px;color:#a00000;cursor:pointer;">🦹 扒手與防盜（布拉格老城、布達佩斯地鐵高風險）</summary>
+        <div style="font-size:12px;color:var(--text);line-height:1.9;margin-top:10px;">
+          <strong>預防：</strong><br>
+          • 背包永遠背在<strong>胸前</strong>（不背在背後）<br>
+          • 手機拍完照立刻收起，不掛脖子<br>
+          • 換匯後找安全地方再整理鈔票<br>
+          • 人多的天文鐘廣場、地鐵站特別留意<br>
+          <strong>若發生：</strong>不追、不對抗 → 撥 <strong>112</strong> → 取得報案號碼（保險理賠用）
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <h3>🗣️ 四國語言急救包（碰到不懂英文的情況）</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;">
+      <div style="background:#fff0e0;border-radius:10px;padding:12px;">
+        <div style="font-weight:700;font-size:12px;color:#a05000;margin-bottom:8px;">🇨🇿 捷克語</div>
+        <div style="font-size:12px;line-height:2;color:var(--text);">謝謝：<strong>Děkuji</strong><br>廁所：<strong>Kde je toaleta?</strong><br>幫幫我：<strong>Pomozte mi!</strong><br>醫生：<strong>Lékař</strong><br>救護車：<strong>Záchranná služba</strong></div>
+      </div>
+      <div style="background:#e0f0ff;border-radius:10px;padding:12px;">
+        <div style="font-weight:700;font-size:12px;color:#004fa0;margin-bottom:8px;">🇵🇱 波蘭語</div>
+        <div style="font-size:12px;line-height:2;color:var(--text);">謝謝：<strong>Dziękuję</strong><br>廁所：<strong>Toaleta?</strong><br>幫幫我：<strong>Pomocy!</strong><br>醫生：<strong>Lekarz</strong><br>警察：<strong>Policja</strong></div>
+      </div>
+      <div style="background:#f0ffe0;border-radius:10px;padding:12px;">
+        <div style="font-weight:700;font-size:12px;color:#2a6000;margin-bottom:8px;">🇭🇺 匈牙利語</div>
+        <div style="font-size:12px;line-height:2;color:var(--text);">謝謝：<strong>Köszönöm</strong><br>廁所：<strong>WC / Toalett</strong><br>幫幫我：<strong>Segítség!</strong><br>醫生：<strong>Orvos</strong><br>警察：<strong>Rendőrség</strong></div>
+      </div>
+      <div style="background:#f5e0ff;border-radius:10px;padding:12px;">
+        <div style="font-weight:700;font-size:12px;color:#5a0090;margin-bottom:8px;">🇦🇹 德語（維也納）</div>
+        <div style="font-size:12px;line-height:2;color:var(--text);">謝謝：<strong>Danke</strong><br>廁所：<strong>Toilette / WC</strong><br>幫幫我：<strong>Hilfe!</strong><br>醫生：<strong>Arzt</strong><br>警察：<strong>Polizei</strong></div>
+      </div>
+    </div>
+    <div class="tip-box" style="margin-top:12px;margin-bottom:0;">💡 <strong>最強工具</strong>：Google 翻譯「對話模式」——雙方各說母語即時翻譯。出發前下載離線包（捷克文、波蘭文、匈牙利文、德文），沒網路也能用！</div>
+  </div>
+
+  <div class="info-card">
+    <h3>✈️ 出發前 72 小時最終確認清單</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;">
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--dark);margin-bottom:8px;">📱 數位準備</div>
+        <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>eSIM 已啟用，網路正常</div>
+        <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>Google Maps 四城市離線地圖已下載</div>
+        <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>Google 翻譯四國語言離線包已下載</div>
+        <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>所有訂票截圖存手機相簿</div>
+        <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>四個住宿地址 + 進門方式截圖</div>
+        <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>緊急電話號碼存聯絡人</div>
+        <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>護照照片頁存 Google Photos</div>
+        <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>RegioJet App 下載</div>
+        <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>Flixbus App 下載</div>
+        <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>Jakdojade App 下載（克拉科夫）</div>
+        <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>兩個 Airbnb 房東已聯絡確認清晨到達</div>
+        <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>維也納歌劇院票已購買</div>
+      </div>
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--dark);margin-bottom:8px;">💼 重要物品</div>
+        <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>護照有效期 2026/11 以後</div>
+        <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>護照影本 ×2（和護照分開放）</div>
+        <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>旅遊醫療保險單（帶著！）</div>
+        <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>銀行國際客服電話已抄下</div>
+        <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>備用信用卡（放不同位置）</div>
+        <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>歐元現金約 €150 備用</div>
+        <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>行動電源 ≥10000mAh（手提！勿託運）</div>
+        <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>AirTag 放大行李箱</div>
+        <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>旅遊鎖（夜車鎖行李用）</div>
+        <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>媽媽慢性病藥多帶 1 週份</div>
+        <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>泳衣毛巾拖鞋（溫泉）</div>
+        <div class="pack-item"><div class="check" onclick="toggleCheck(this)"></div>歐規轉接頭（Type C/F）</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:linear-gradient(135deg,#1a1a2e,#16213e);border-radius:16px;padding:28px;text-align:center;border:2px solid rgba(201,168,76,.4);margin-top:8px;">
+    <div style="font-size:28px;margin-bottom:12px;">💛</div>
+    <div style="font-family:'Noto Serif TC',serif;font-size:18px;color:var(--gold-light);font-weight:600;margin-bottom:16px;">給第一次帶媽媽去歐洲的你</div>
+    <div style="font-size:13px;color:#aaa;line-height:2.1;max-width:520px;margin:0 auto;">
+      你已經做了最完整的準備。<br>
+      旅行中不可能事事完美，<strong style="color:white;">但沒有一個問題是真正解決不了的。</strong><br><br>
+      火車誤點了，就去喝杯咖啡等下一班。<br>
+      迷路了，就走進最近的咖啡館問路。<br>
+      餐廳客滿了，就轉角找另一家更道地的。<br><br>
+      <strong style="color:var(--gold-light);">最重要的不是每個景點都打卡，<br>而是你和媽媽一起走過那些鵝卵石路，<br>一起在查理大橋看夕陽，<br>一起在布達佩斯泡溫泉的那些時刻。</strong><br><br>
+      <span style="color:#777;">這趟旅行值得你驕傲。放輕鬆，好好享受。❤️</span>
+    </div>
+  </div>
+
+</section>
+
+<script>
+// ===== NAV =====
+function showSection(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b=>{
+    if(b.getAttribute('onclick')&&b.getAttribute('onclick').includes("'"+id+"'"))b.classList.add('active');
+  });
+  window.scrollTo(0,0);
+}
+function showCity(city){
+  ['prague','krakow','budapest','vienna'].forEach(c=>{
+    const el=document.getElementById('city-'+c);
+    if(el)el.style.display=c===city?'block':'none';
+  });
+  document.querySelectorAll('.city-tab').forEach((b,i)=>{
+    b.classList.toggle('active',['prague','krakow','budapest','vienna'][i]===city);
+  });
+}
+function showDay(city,day){
+  document.querySelectorAll('#city-'+city+' .timeline').forEach(t=>t.style.display='none');
+  const el=document.getElementById(city+'-'+day);if(el)el.style.display='block';
+  document.querySelectorAll('#'+city+'Days .day-btn').forEach(b=>{
+    b.classList.toggle('active',b.getAttribute('onclick')&&b.getAttribute('onclick').includes("'"+day+"'"));
+  });
+}
+function filterFood(f,e){
+  document.querySelectorAll('.food-tag-btn').forEach(b=>b.classList.remove('active'));
+  if(e&&e.target)e.target.classList.add('active');
+  document.querySelectorAll('.food-card').forEach(card=>{
+    if(f==='all'){card.classList.remove('hidden');return;}
+    if(f==='booked')card.classList.toggle('hidden',card.dataset.tag!=='booked');
+    else card.classList.toggle('hidden',card.dataset.city!==f);
+  });
+}
+function toggleHistory(btn){
+  const box=btn.nextElementSibling;
+  box.classList.toggle('open');
+  btn.textContent=box.classList.contains('open')?btn.textContent.replace('▾','▴'):btn.textContent.replace('▴','▾');
+}
+function toggleCheck(el){el.classList.toggle('done');}
+
+// ===== NOTEPAD =====
+let notes=JSON.parse(localStorage.getItem('eu26notes')||'[]');
+let schedNotes=JSON.parse(localStorage.getItem('eu26sched')||'{}');
+const schedItems=[
+  {id:'s430',l:'4/30 抵達布拉格'},{id:'s51',l:'5/1 CK小鎮'},{id:'s52',l:'5/2 布拉格舊城區'},
+  {id:'s53',l:'5/3 城堡區+夜車'},{id:'s54',l:'5/4 老城區+鹽礦'},{id:'s55',l:'5/5 奧斯威辛'},
+  {id:'s56',l:'5/6 猶太區+夜車'},{id:'s57',l:'5/7 溫泉+遊船'},{id:'s58',l:'5/8 城堡山'},
+  {id:'s59',l:'5/9 市區探索'},{id:'s510',l:'5/10 維也納抵達'},{id:'s511',l:'5/11 宮殿日'},{id:'s512',l:'5/12 離開'}
+];
+const cityL={general:'📌',prague:'🇨🇿',ck:'🏰',krakow:'🇵🇱',budapest:'🇭🇺',vienna:'🇦🇹'};
+function toggleNotepad(){document.getElementById('notepad-panel').classList.toggle('open');}
+function switchNpTab(tab,btn){
+  document.querySelectorAll('.np-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('np-write').style.display=tab==='write'?'block':'none';
+  document.getElementById('np-saved').style.display=tab==='saved'?'block':'none';
+  document.getElementById('np-sched').style.display=tab==='sched'?'block':'none';
+  if(tab==='saved')renderNotes();
+  if(tab==='sched')renderSched();
+}
+function saveNote(){
+  const t=document.getElementById('np-textarea').value.trim();
+  if(!t){alert('請輸入內容！');return;}
+  notes.unshift({id:Date.now(),text:t,city:document.getElementById('np-city').value,time:new Date().toLocaleString('zh-TW')});
+  localStorage.setItem('eu26notes',JSON.stringify(notes));
+  document.getElementById('np-textarea').value='';
+  alert('✅ 已儲存！');
+}
+function deleteNote(id){notes=notes.filter(n=>n.id!==id);localStorage.setItem('eu26notes',JSON.stringify(notes));renderNotes();}
+function renderNotes(){
+  const l=document.getElementById('np-saved-list');
+  if(!notes.length){l.innerHTML='<div class="np-empty">尚無記事 ✍️</div>';return;}
+  l.innerHTML=notes.map(n=>`<div class="np-saved-item"><div class="np-item-time">${cityL[n.city]||'📌'} · ${n.time}</div><div class="np-item-text">${n.text.replace(/</g,'&lt;')}</div><button class="np-del-btn" onclick="deleteNote(${n.id})">✕</button></div>`).join('');
+}
+function renderSched(){
+  document.getElementById('sched-list').innerHTML=schedItems.map(i=>`<div style="margin-bottom:10px;"><div style="font-size:12px;font-weight:700;color:var(--dark);">${i.l}</div><textarea class="sched-ta" rows="2" placeholder="備注或修改說明…" onchange="saveSchedNote('${i.id}',this.value)">${schedNotes[i.id]||''}</textarea></div>`).join('');
+}
+function saveSchedNote(id,v){schedNotes[id]=v;localStorage.setItem('eu26sched',JSON.stringify(schedNotes));}
+
+// ===== CURRENCY =====
+const currencies=[
+  {code:'CZK',name:'捷克克朗（布拉格）',flag:'🇨🇿'},{code:'PLN',name:'波蘭茲羅提（克拉科夫）',flag:'🇵🇱'},
+  {code:'HUF',name:'匈牙利福林（布達佩斯）',flag:'🇭🇺'},{code:'EUR',name:'歐元（維也納/整個歐洲）',flag:'🇦🇹'}
+];
+const fallbackRates={CZK:1.38,PLN:7.8,HUF:0.09,EUR:34.5};
+let liveRates={...fallbackRates};
+function buildCurrencyCards(rates){
+  document.getElementById('currency-grid').innerHTML=currencies.map(c=>`
+    <div class="currency-card">
+      <div class="cc-flag">${c.flag}</div>
+      <div class="cc-name">${c.name}（${c.code}）</div>
+      <div class="cc-row">
+        <input type="number" id="inp-${c.code}" placeholder="0" min="0" oninput="calcCurrency('${c.code}')"/>
+        <span class="cc-unit">${c.code}</span>
+      </div>
+      <div class="cc-result" id="res-${c.code}">≈ NT$ 0</div>
+      <div class="cc-rate">參考匯率：1 ${c.code} ≈ NT$ <strong id="rate-${c.code}">${(rates[c.code]||(c.code==='HUF'?0.09:1)).toFixed(c.code==='HUF'?3:2)}</strong></div>
+    </div>`).join('');
+}
+function calcCurrency(code){
+  const v=parseFloat(document.getElementById('inp-'+code).value)||0;
+  const twd=v*(liveRates[code]||fallbackRates[code]);
+  document.getElementById('res-'+code).textContent='≈ NT$ '+Math.round(twd).toLocaleString('zh-TW');
+}
+async function fetchRates(){
+  const btn=document.getElementById('refresh-btn'),st=document.getElementById('rate-status');
+  btn.textContent='⏳ 更新中…';btn.disabled=true;
+  try{
+    const r=await fetch('https://api.exchangerate-api.com/v4/latest/TWD');
+    if(!r.ok)throw new Error();
+    const d=await r.json();
+    ['CZK','PLN','HUF','EUR'].forEach(c=>{if(d.rates[c])liveRates[c]=1/d.rates[c];});
+    buildCurrencyCards(liveRates);
+    st.textContent='✅ 已更新：'+new Date().toLocaleString('zh-TW');st.style.color='#2e7d32';
+  }catch{
+    try{
+      const r2=await fetch('https://open.er-api.com/v6/latest/TWD');
+      const d2=await r2.json();
+      ['CZK','PLN','HUF','EUR'].forEach(c=>{if(d2.rates&&d2.rates[c])liveRates[c]=1/d2.rates[c];});
+      buildCurrencyCards(liveRates);
+      st.textContent='✅ 已更新：'+new Date().toLocaleString('zh-TW');st.style.color='#2e7d32';
+    }catch{
+      buildCurrencyCards(fallbackRates);
+      st.textContent='⚠️ 無法連線，顯示參考匯率';st.style.color='#c07000';
+    }
+  }
+  btn.textContent='🔄 更新即時匯率';btn.disabled=false;
+}
+
+// ===== EXPENSE TRACKER =====
+let expenses=JSON.parse(localStorage.getItem('eu26expenses')||'[]');
+let expChart=null;
+const catLabels={food:'🍽️ 餐飲',transport:'🚌 交通',ticket:'🎟️ 門票',shop:'🛍️ 購物',hotel:'🏨 住宿',other:'📌 其他'};
+function addExpense(){
+  const date=document.getElementById('exp-date').value;
+  const desc=document.getElementById('exp-desc').value.trim();
+  const amount=parseFloat(document.getElementById('exp-amount').value);
+  const currency=document.getElementById('exp-currency').value;
+  const cat=document.getElementById('exp-cat').value;
+  if(!desc||!amount||amount<=0){alert('請填寫項目和金額！');return;}
+  const twd=currency==='TWD'?amount:Math.round(amount*(liveRates[currency]||fallbackRates[currency]));
+  expenses.push({id:Date.now(),date:date||new Date().toISOString().slice(0,10),desc,amount,currency,twd,cat});
+  localStorage.setItem('eu26expenses',JSON.stringify(expenses));
+  document.getElementById('exp-desc').value='';
+  document.getElementById('exp-amount').value='';
+  renderExpenses();
+}
+function deleteExpense(id){expenses=expenses.filter(e=>e.id!==id);localStorage.setItem('eu26expenses',JSON.stringify(expenses));renderExpenses();}
+function clearExpenses(){if(confirm('確定清除所有記帳記錄？')){expenses=[];localStorage.setItem('eu26expenses','[]');renderExpenses();}}
+function renderExpenses(){
+  const tbody=document.getElementById('expense-tbody');
+  const empty=document.getElementById('exp-empty');
+  if(!expenses.length){tbody.innerHTML='';empty.style.display='block';}
+  else{
+    empty.style.display='none';
+    tbody.innerHTML=expenses.slice().reverse().map(e=>`
+      <tr>
+        <td>${e.date}</td>
+        <td>${e.desc}</td>
+        <td><span class="exp-cat-badge cat-${e.cat}">${catLabels[e.cat]}</span></td>
+        <td>${e.amount.toLocaleString()} ${e.currency}</td>
+        <td><strong>NT$ ${e.twd.toLocaleString()}</strong></td>
+        <td><button class="exp-del" onclick="deleteExpense(${e.id})">✕</button></td>
+      </tr>`).join('');
+  }
+  // Summary
+  const total=expenses.reduce((s,e)=>s+e.twd,0);
+  const byCat={};
+  expenses.forEach(e=>{byCat[e.cat]=(byCat[e.cat]||0)+e.twd;});
+  const topCat=Object.entries(byCat).sort((a,b)=>b[1]-a[1])[0];
+  document.getElementById('exp-summary').innerHTML=`
+    <div class="exp-sum-card"><div class="sc-label">總支出（台幣）</div><div class="sc-val">NT$ ${Math.round(total).toLocaleString()}</div></div>
+    <div class="exp-sum-card"><div class="sc-label">筆數</div><div class="sc-val">${expenses.length} 筆</div></div>
+    <div class="exp-sum-card"><div class="sc-label">平均每天</div><div class="sc-val">NT$ ${expenses.length?Math.round(total/14).toLocaleString():0}</div></div>
+    ${topCat?`<div class="exp-sum-card"><div class="sc-label">最大支出類別</div><div class="sc-val" style="font-size:14px;">${catLabels[topCat[0]]}</div></div>`:''}
+  `;
+  // Chart
+  const cats=Object.keys(catLabels);
+  const catTotals=cats.map(c=>expenses.filter(e=>e.cat===c).reduce((s,e)=>s+e.twd,0));
+  const ctx=document.getElementById('expenseChart').getContext('2d');
+  if(expChart)expChart.destroy();
+  expChart=new Chart(ctx,{
+    type:'bar',
+    data:{labels:cats.map(c=>catLabels[c]),datasets:[{label:'NT$ 台幣',data:catTotals,backgroundColor:['#f0a030','#4a9eff','#9b59b6','#30a050','#c9a84c','#aaa'],borderRadius:6}]},
+    options:{responsive:true,plugins:{legend:{display:false},title:{display:true,text:'各類別支出統計（台幣）',font:{size:14}}},scales:{y:{beginAtZero:true,ticks:{callback:v=>'NT$'+v.toLocaleString()}}}}
+  });
+}
+// Set today's date
+document.getElementById('exp-date').value=new Date().toISOString().slice(0,10);
+
+// ===== CHARTS =====
+new Chart(document.getElementById('budgetChart').getContext('2d'),{
+  type:'bar',
+  data:{labels:['布拉格住宿','克拉科夫住宿','布達佩斯住宿','維也納住宿(含早餐)','城市間交通','鹽礦門票','景點門票(估)'],
+  datasets:[{label:'TWD',data:[8564,9505,7063,4148,4500,2762,6000],backgroundColor:['#f0a030','#3080e0','#30a050','#9040c0','#e04050','#30b0c0','#e08030'],borderRadius:6}]},
+  options:{responsive:true,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' NT$ '+ctx.parsed.y.toLocaleString()}}},scales:{y:{beginAtZero:true,ticks:{callback:v=>'NT$'+v.toLocaleString()}}}}
+});
+new Chart(document.getElementById('transportChart').getContext('2d'),{
+  type:'doughnut',
+  data:{labels:['RegioJet 布拉格→克拉科夫','Flixbus 克拉科夫→布達佩斯','RegioJet 布達佩斯→維也納','維也納機場(估)'],
+  datasets:[{data:[113.4,50,40,10],backgroundColor:['#f0a030','#3080e0','#30a050','#9040c0'],borderWidth:2}]},
+  options:{responsive:true,plugins:{title:{display:true,text:'城市間交通費用（歐元）',font:{size:14}},tooltip:{callbacks:{label:ctx=>ctx.label+': €'+ctx.parsed.toFixed(1)}}}}
+});
+
+// Init
+buildCurrencyCards(fallbackRates);
+renderExpenses();
+</script>
+</body>
+</html>
